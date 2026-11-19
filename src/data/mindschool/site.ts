@@ -20,19 +20,20 @@ export type Shot = {
   alt: string;
 };
 
-const desktop = (file: string, alt: string): Shot => ({
+const desktop = (file: string, alt: string, scale: 2 | 3 = 2): Shot => ({
   src: `/mindschool/${file}`,
-  width: 2880,
-  height: 1800,
+  width: 1440 * scale,
+  height: 900 * scale,
   alt,
 });
 
 /** Capturas reais do MindSchool (escola de demonstração, dados fictícios). */
 export const SHOTS = {
-  dashboard: desktop("dashboard.png", "Painel de direcção do MindSchool com alunos, propinas e alertas"),
-  alunos: desktop("alunos.png", "Lista de alunos do MindSchool com processo, turma e encarregado"),
-  pautas: desktop("pautas.png", "Pautas trimestrais e homologação no MindSchool"),
-  financas: desktop("financas.png", "Propinas e taxas escolares: facturado, cobrado e em atraso"),
+  // os ecrãs do portátil (hero e showcase) são capturados a 3x para aguentar o zoom da câmara
+  dashboard: desktop("dashboard.png", "Painel de direcção do MindSchool com alunos, propinas e alertas", 3),
+  alunos: desktop("alunos.png", "Lista de alunos do MindSchool com processo, turma e encarregado", 3),
+  pautas: desktop("pautas.png", "Pautas trimestrais e homologação no MindSchool", 3),
+  financas: desktop("financas.png", "Propinas e taxas escolares: facturado, cobrado e em atraso", 3),
   calendario: desktop("calendario.png", "Calendário escolar do MindSchool"),
   relatorios: desktop("relatorios.png", "Relatório financeiro do MindSchool com exportação em PDF"),
   risco: desktop("risco.png", "Prevenção de abandono escolar com semáforo de risco"),

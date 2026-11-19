@@ -162,7 +162,7 @@ export function Hero() {
               <div data-hero-laptop className="will-change-transform">
                 <Laptop>
                   <div className={`${s.screenOn} h-full`}>
-                    <ScreenImage shot={SHOTS.dashboard} priority sizes="(min-width: 1024px) 1200px, 100vw" />
+                    <ScreenImage shot={SHOTS.dashboard} priority sizes="(min-width: 1024px) 1920px, 100vw" />
                   </div>
                 </Laptop>
               </div>

@@ -17,49 +17,71 @@ export function Showcase() {
   const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
     mm.add(DESKTOP, () => {
       const screens = gsap.utils.toArray<HTMLElement>("[data-screen]", el);
+      const pans = gsap.utils.toArray<HTMLElement>("[data-pan]", el);
       const notes = gsap.utils.toArray<HTMLElement>("[data-note]", el);
-      const dots = gsap.utils.toArray<HTMLElement>("[data-dot]", el);
+      const chapters = gsap.utils.toArray<HTMLElement>("[data-chapter]", el);
       const n = screens.length;
+      const HOLD = 0.6; // tempo de leitura de cada capítulo
 
-      gsap.set(screens.slice(1), { clipPath: "inset(100% 0 0 0)" });
-      gsap.set(notes.slice(1), { opacity: 0, y: 40 });
+      gsap.set(screens.slice(1), { autoAlpha: 0 });
+      gsap.set(notes.slice(1), { autoAlpha: 0 });
+      gsap.set("[data-sweep]", { xPercent: -130 });
 
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: "power3.inOut" },
         scrollTrigger: {
           trigger: "[data-showcase-stage]",
           start: "top top",
-          end: `+=${n * 90}%`,
-          scrub: 1,
+          end: `+=${n * 100}%`,
+          scrub: 0.6,
           pin: true,
-          snap: { snapTo: "labels", duration: { min: 0.2, max: 0.6 }, ease: "power1.inOut" },
+          snap: { snapTo: "labels", duration: { min: 0.25, max: 0.7 }, delay: 0.05, ease: "power2.inOut" },
         },
       });
 
       // entrada: o portátil vem do fundo e roda para a frente
-      tl.from("[data-showcase-laptop]", { rotateX: 28, rotateY: -18, z: -300, opacity: 0.4, duration: 0.6 })
-        .from(notes[0], { opacity: 0, x: 40, duration: 0.4 }, "<0.2")
-        .addLabel("c0");
+      tl.from("[data-showcase-laptop]", { rotateX: 24, rotateY: -22, z: -260, autoAlpha: 0.3, duration: 0.7, ease: "power3.out" })
+        .from("[data-showcase-nav]", { autoAlpha: 0, x: 30, duration: 0.5 }, "<0.2")
+        .from(notes[0], { autoAlpha: 0, y: 24, filter: "blur(6px)", duration: 0.5 }, "<0.1")
+        .addLabel("c0")
+        .to(pans[0], { scale: 1.045, yPercent: -1.5, ease: "none", duration: HOLD }, "c0");
 
       for (let i = 1; i < n; i++) {
-        const at = `c${i - 1}+=0.5`;
-        tl.to("[data-showcase-laptop]", { scale: 1.06, rotateY: -6, duration: 0.35 }, at)
-          .to(notes[i - 1], { opacity: 0, y: -40, duration: 0.35 }, at)
-          .to(screens[i], { clipPath: "inset(0% 0 0 0)", duration: 0.6 }, `${at}+=0.1`)
-          .to(screens[i - 1], { scale: 0.94, filter: "brightness(0.4)", duration: 0.6 }, `${at}+=0.1`)
-          .to(notes[i], { opacity: 1, y: 0, duration: 0.4 }, `${at}+=0.4`)
-          .to(dots[i], { backgroundColor: "#9956f6", scale: 1.4, duration: 0.2 }, `${at}+=0.4`)
-          .to(dots[i - 1], { backgroundColor: "rgba(255,255,255,0.2)", scale: 1, duration: 0.2 }, `${at}+=0.4`)
-          .to("[data-showcase-laptop]", { scale: 1, rotateY: -10, duration: 0.35 }, `${at}+=0.6`)
-          .addLabel(`c${i}`);
+        const at = `c${i - 1}+=${HOLD}`;
+        tl
+          // a câmara aproxima-se e um reflexo de luz atravessa o vidro
+          .to("[data-showcase-laptop]", { scale: 1.035, duration: 0.45, ease: "power2.inOut" }, at)
+          .fromTo("[data-sweep]", { xPercent: -130 }, { xPercent: 230, duration: 0.75, ease: "power2.inOut", immediateRender: false }, at)
+          // ecrã anterior recua e desfoca; o novo entra nítido
+          .to(screens[i - 1], { autoAlpha: 0, scale: 0.965, filter: "blur(8px)", duration: 0.5 }, `${at}+=0.12`)
+          .fromTo(
+            screens[i],
+            { autoAlpha: 0, scale: 1.06, filter: "blur(12px)" },
+            { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.6, immediateRender: false },
+            `${at}+=0.18`,
+          )
+          // texto e navegação de capítulos
+          .to(notes[i - 1], { autoAlpha: 0, y: -24, filter: "blur(6px)", duration: 0.35 }, at)
+          .fromTo(
+            notes[i],
+            { autoAlpha: 0, y: 24, filter: "blur(6px)" },
+            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.45, immediateRender: false },
+            `${at}+=0.32`,
+          )
+          .to("[data-rail-fill]", { scaleY: i / (n - 1), duration: 0.6 }, `${at}+=0.1`)
+          .to(chapters[i - 1], { opacity: 0.4, x: 0, duration: 0.3 }, `${at}+=0.2`)
+          .to(chapters[i], { opacity: 1, x: 6, duration: 0.3 }, `${at}+=0.3`)
+          .to("[data-showcase-laptop]", { scale: 1, duration: 0.45, ease: "power2.inOut" }, `${at}+=0.5`)
+          .addLabel(`c${i}`)
+          .to(pans[i], { scale: 1.045, yPercent: -1.5, ease: "none", duration: HOLD }, `c${i}`);
       }
 
+      // ao longo de toda a cena o portátil roda devagar para a frente
+      tl.fromTo("[data-showcase-tilt]", { rotateY: -12 }, { rotateY: -3, ease: "none", duration: tl.duration() }, 0);
+
       // saída: a câmara afasta-se
-      tl.to("[data-showcase-laptop]", { scale: 0.8, y: -60, opacity: 0, duration: 0.6 }, `c${n - 1}+=0.6`).to(
-        notes[n - 1],
-        { opacity: 0, duration: 0.4 },
-        "<",
-      );
+      tl.to("[data-showcase-laptop]", { scale: 0.86, y: -50, autoAlpha: 0, duration: 0.6 }, `c${n - 1}+=${HOLD}`)
+        .to(["[data-showcase-nav]", notes[n - 1]], { autoAlpha: 0, y: -20, duration: 0.4 }, "<");
     });
   }, []);
   useScene(root, setup);
@@ -82,20 +104,47 @@ export function Showcase() {
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_38%_55%,rgba(153,86,246,0.22),transparent_70%)]"
         />
-        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-[1.55fr_1fr] items-center gap-12 px-8">
-          <div className="[perspective:1600px]">
-            <div data-showcase-laptop className="will-change-transform [transform:rotateY(-10deg)]">
-              <Laptop>
-                {SHOWCASE.map((c, i) => (
-                  <div key={c.id} data-screen className="absolute inset-0 will-change-[clip-path]" style={{ zIndex: i }}>
-                    <ScreenImage shot={c.shot} sizes="(min-width: 1024px) 1100px, 100vw" />
-                  </div>
-                ))}
-              </Laptop>
+        <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-[1.7fr_1fr] items-center gap-14 px-8">
+          <div className="[perspective:1800px]">
+            <div data-showcase-tilt className="[transform-style:preserve-3d]">
+              <div data-showcase-laptop className="will-change-transform">
+                <Laptop>
+                  {SHOWCASE.map((c, i) => (
+                    <div key={c.id} data-screen className="absolute inset-0 overflow-hidden will-change-transform" style={{ zIndex: i }}>
+                      <div data-pan className="h-full origin-top will-change-transform">
+                        <ScreenImage shot={c.shot} sizes="(min-width: 1024px) 1400px, 100vw" />
+                      </div>
+                    </div>
+                  ))}
+                  <div
+                    data-sweep
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 bg-[linear-gradient(100deg,transparent_0%,rgba(201,162,255,0.10)_35%,rgba(255,255,255,0.22)_50%,rgba(201,162,255,0.10)_65%,transparent_100%)] mix-blend-screen"
+                  />
+                </Laptop>
+              </div>
             </div>
           </div>
 
-          <div className="relative h-[340px]">
+          <div>
+            <nav data-showcase-nav aria-label="Capítulos" className="relative mb-6 pl-5">
+              <span className="absolute top-1 bottom-1 left-0 w-px bg-white/10" />
+              <span data-rail-fill className="absolute top-1 bottom-1 left-0 w-px origin-top scale-y-0 bg-gradient-to-b from-[#c9a2ff] to-[#9956f6]" />
+              <ol className="space-y-2">
+                {SHOWCASE.map((c, i) => (
+                  <li
+                    key={c.id}
+                    data-chapter
+                    className="text-[11px] font-bold tracking-[0.2em] text-white uppercase"
+                    style={{ opacity: i === 0 ? 1 : 0.4, transform: i === 0 ? "translateX(6px)" : undefined }}
+                  >
+                    {c.kicker}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+
+            <div className="relative h-[330px]">
             {SHOWCASE.map((c) => (
               <div key={c.id} data-note className="absolute inset-0">
                 <Glass className="p-7">
@@ -113,15 +162,6 @@ export function Showcase() {
                 </Glass>
               </div>
             ))}
-            <div className="absolute -bottom-10 left-0 flex gap-2">
-              {SHOWCASE.map((c, i) => (
-                <span
-                  key={c.id}
-                  data-dot
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: i === 0 ? "#9956f6" : "rgba(255,255,255,0.2)" }}
-                />
-              ))}
             </div>
           </div>
         </div>
