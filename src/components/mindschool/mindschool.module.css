@@ -1,0 +1,147 @@
+/* Animações de entrada (CSS) da página MindSchool. As animações ligadas ao
+   scroll vivem em GSAP; estas correm uma vez ao carregar. */
+
+.logoIn {
+  animation: logo-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wordIn {
+  display: inline-block;
+  animation: word-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.fadeIn {
+  animation: fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.laptopIn {
+  animation: laptop-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 450ms;
+  transform-origin: 50% 100%;
+}
+
+.screenOn {
+  animation: screen-on 1.2s ease-out both;
+  animation-delay: 1300ms;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(181, 123, 255, 0.9);
+  box-shadow: 0 0 12px rgba(153, 86, 246, 0.9);
+  animation: float var(--t, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0ms);
+}
+
+.flow {
+  stroke-dasharray: 4 14;
+  animation: flow 1.6s linear infinite;
+}
+
+.pulse {
+  animation: pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translateZ(-280px) rotateX(55deg);
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotateX(-60deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes laptop-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateY(140px) rotateX(48deg) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg);
+  }
+}
+
+@keyframes screen-on {
+  from {
+    opacity: 0;
+    filter: brightness(2.2) saturate(0);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(var(--x, 20px), var(--y, -40px), 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoIn,
+  .wordIn,
+  .fadeIn,
+  .laptopIn,
+  .screenOn,
+  .particle,
+  .flow,
+  .pulse {
+    animation: none;
+  }
+}

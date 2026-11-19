@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import { ProductHeader, Footer } from "@/components/layout";
+import { WHATSAPP_URL } from "@/constants/site";
+import { DEMO_HASH, LOGIN_URL, MINDSCHOOL_NAV } from "@/data/mindschool/site";
+import {
+  Ecosystem,
+  Everywhere,
+  Features,
+  FinalCta,
+  Hero,
+  InlineCta,
+  Problem,
+  Security,
+  Showcase,
+  Solution,
+  Transformation,
+} from "@/components/mindschool";
+
+const TITLE = "MindSchool | Software de Gestão Escolar em Angola";
+const DESCRIPTION =
+  "Software de gestão escolar em Angola: propinas, matrículas, notas e pautas, secretaria, portal dos encarregados e prevenção do abandono escolar, num único sistema.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: [
+    "software de gestão escolar",
+    "software de gestão escolar Angola",
+    "sistema de gestão escolar Luanda",
+    "gestão de propinas",
+    "pautas trimestrais",
+    "portal do encarregado de educação",
+    "software para colégios Angola",
+    "MindSchool",
+    "Mindware",
+  ],
+  alternates: { canonical: "/mindschool" },
+  openGraph: {
+    type: "website",
+    locale: "pt_AO",
+    url: "https://mindware.ao/mindschool",
+    siteName: "Mindware",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/mindschool/financas.png", width: 2880, height: 1800, alt: "MindSchool — propinas e finanças da escola" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/mindschool/financas.png"],
+  },
+};
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://mindware.ao/mindschool/#software",
+  name: "MindSchool",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  url: "https://mindware.ao/mindschool",
+  description: DESCRIPTION,
+  featureList: [
+    "Gestão de propinas, facturas e comprovativos",
+    "Matrículas e processos dos alunos",
+    "Notas, pautas trimestrais e exames",
+    "Portal do encarregado de educação e do aluno",
+    "Prevenção do abandono escolar",
+    "Relatórios financeiros e mapas do MED",
+  ],
+  publisher: { "@type": "Organization", name: "Mindware", url: "https://mindware.ao" },
+};
+
+export default function MindSchoolPage() {
+  return (
+    <div className="dark bg-[#0d0d0d] text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <ProductHeader
+        product="MindSchool"
+        basePath="/mindschool"
+        items={MINDSCHOOL_NAV}
+        secondary={{ label: "Entrar", href: LOGIN_URL }}
+        cta={{ label: "Pedir demonstração", href: `#${DEMO_HASH}` }}
+      />
+      <main>
+        <Hero />
+        <Problem />
+        <Solution />
+        <Showcase />
+        <InlineCta text="Quer ver estes ecrãs com os dados da sua escola?" label="Experimentar demonstração" href={`#${DEMO_HASH}`} />
+        <Ecosystem />
+        <Features />
+        <InlineCta text="Tem dúvidas sobre algum módulo?" label="Falar com a equipa" href={WHATSAPP_URL} />
+        <Everywhere />
+        <Security />
+        <InlineCta text="Prefere uma apresentação para a direcção da escola?" label="Solicitar apresentação" href={`#${DEMO_HASH}`} />
+        <Transformation />
+        <FinalCta />
+      </main>
+      <Footer />
+    </div>
+  );
+}

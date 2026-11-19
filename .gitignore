@@ -40,6 +40,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# serena (configuração local do agente)
+.serena/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
