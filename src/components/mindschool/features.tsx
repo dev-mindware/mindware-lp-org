@@ -6,7 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { SHOTS, type Shot } from "@/data/mindschool/site";
-import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
+import { DESKTOP, MOBILE, gsap, scrubBuild, useScene } from "./motion";
 
 type Card = { area: string; title: string; text: string; shot: Shot; className: string };
 
@@ -85,23 +85,41 @@ export function Features() {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<Card | null>(null);
 
-  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>) => {
-    const reveal = (y: number) =>
-      gsap.from("[data-card]", {
-        opacity: 0,
-        y,
-        rotateX: y > 40 ? -12 : 0,
-        stagger: 0.08,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: { trigger: "[data-bento]", start: "top 78%" },
+  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
+    const reveal = (y: number) => {
+      // cada cartão constrói-se ao ritmo do scroll: a aresta desenha-se a partir
+      // do canto, a moldura preenche-se, a captura assenta e o texto entra.
+      // Só se anima clip-path e opacidade (a inclinação do botão fica intacta).
+      gsap.utils.toArray<HTMLElement>("[data-card]", el).forEach((card, i) => {
+        const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+        tl.fromTo(
+          card.querySelector("[data-card-frame]"),
+          { clipPath: "inset(0% 100% 100% 0% round 16px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 0.55 },
+        )
+          .fromTo(card.querySelector("[data-card-edge]"), { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.6)
+          .fromTo(
+            card.querySelector("[data-card-media]"),
+            { opacity: 0, scale: 1.12 },
+            { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" },
+            0.2,
+          )
+          .fromTo(
+            card.querySelectorAll("[data-card-text]"),
+            { opacity: 0, y: y },
+            { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: "power2.out" },
+            0.45,
+          );
+        // cartões lado a lado constroem-se em cascata
+        const offset = (i % 2) * 6;
+        scrubBuild(card, tl, `top ${92 - offset}%`, `top ${58 - offset}%`);
       });
+    };
     mm.add(DESKTOP, () => {
-      reveal(80);
+      reveal(16);
     });
     mm.add(MOBILE, () => {
-      reveal(30);
+      reveal(10);
     });
   }, []);
   useScene(root, setup);
@@ -127,18 +145,30 @@ export function Features() {
               onPointerMove={tilt}
               onPointerLeave={resetTilt}
               className={cn(
-                "group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] text-left transition-[transform,border-color,box-shadow] duration-300 ease-out [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))] hover:border-[#9956f6]/45 hover:shadow-[0_30px_80px_-30px_rgba(153,86,246,0.6)] focus-visible:ring-2 focus-visible:ring-[#9956f6] focus-visible:outline-none",
+                "group relative flex rounded-2xl text-left transition-[transform,box-shadow] duration-300 ease-out [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))] hover:shadow-[0_30px_80px_-30px_rgba(153,86,246,0.6)] focus-visible:ring-2 focus-visible:ring-[#9956f6] focus-visible:outline-none",
                 c.className,
               )}
             >
+              {/* moldura: é ela que se "constrói" (o botão fica livre para o foco e a inclinação) */}
+              <div
+                data-card-frame
+                className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] transition-colors duration-300 group-hover:border-[#9956f6]/45"
+              >
+              <span
+                data-card-edge
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 rounded-2xl border border-[#c9a2ff]/80 opacity-0 shadow-[inset_0_0_18px_rgba(153,86,246,0.35)]"
+              />
               <div className="relative min-h-44 flex-1 overflow-hidden border-b border-white/5 bg-[#0d0d0d]">
-                <Image
-                  src={c.shot.src}
-                  alt={c.shot.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-[left_top] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+                <div data-card-media className="absolute inset-0">
+                  <Image
+                    src={c.shot.src}
+                    alt={c.shot.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-[left_top] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent" />
                 <div
                   aria-hidden="true"
@@ -153,9 +183,10 @@ export function Features() {
                 </span>
               </div>
               <div className="p-5">
-                <p className="text-[11px] font-bold tracking-[0.2em] text-[#b57bff] uppercase">{c.area}</p>
-                <h3 className="mt-1.5 text-lg font-bold">{c.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/55">{c.text}</p>
+                <p data-card-text className="text-[11px] font-bold tracking-[0.2em] text-[#b57bff] uppercase">{c.area}</p>
+                <h3 data-card-text className="mt-1.5 text-lg font-bold">{c.title}</h3>
+                <p data-card-text className="mt-1.5 text-sm leading-relaxed text-white/55">{c.text}</p>
+              </div>
               </div>
             </button>
           ))}

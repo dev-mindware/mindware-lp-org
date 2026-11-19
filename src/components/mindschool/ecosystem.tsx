@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass, MindSchoolMark } from "./devices";
-import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
+import { DESKTOP, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 import s from "./mindschool.module.css";
 
 /** Intervenientes com acesso próprio no MindSchool (só o que está implementado). */
@@ -29,22 +29,39 @@ const CY = 48;
 export function Ecosystem() {
   const root = useRef<HTMLElement>(null);
 
-  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>) => {
+  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
     mm.add(DESKTOP, () => {
+      const lines = gsap.utils.toArray<SVGLineElement>("[data-eco-line]", el);
+      const flows = gsap.utils.toArray<SVGLineElement>("[data-eco-flow]", el);
+      const nodes = gsap.utils.toArray<HTMLElement>("[data-eco-node]", el);
+
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: "[data-eco-map]", start: "top 75%", end: "center 45%", scrub: 1 },
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: { trigger: "[data-eco-map]", start: "top 80%", end: "bottom 70%", scrub: 0.8 },
       });
-      tl.from("[data-eco-core]", { scale: 0.3, opacity: 0, duration: 0.4 })
-        .fromTo("[data-eco-line]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.08, duration: 0.6 }, 0.2)
-        .from("[data-eco-node]", { opacity: 0, scale: 0.6, z: -200, stagger: 0.08, duration: 0.5, ease: "back.out(1.5)" }, 0.45);
+
+      // o núcleo forma-se: anel desenha-se, a marca revela-se do centro
+      tl.fromTo("[data-eco-ring]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5 }, 0)
+        .fromTo("[data-eco-disc]", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.15)
+        .fromTo(
+          "[data-eco-mark]",
+          { clipPath: "circle(0% at 50% 50%)" },
+          { clipPath: "circle(75% at 50% 50%)", duration: 0.4 },
+          0.25,
+        );
+
+      // cada linha sai do centro e, quando chega, o cartão do interveniente constrói-se
+      lines.forEach((line, i) => {
+        const at = 0.55 + i * 0.32;
+        tl.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45 }, at)
+          .fromTo(flows[i], { opacity: 0 }, { opacity: 0.55, duration: 0.2 }, at + 0.4)
+          .add(glassBuild(nodes[i]), at + 0.35);
+      });
     });
     mm.add(MOBILE, () => {
-      gsap.from("[data-eco-item]", {
-        opacity: 0,
-        x: -24,
-        stagger: 0.08,
-        duration: 0.6,
-        scrollTrigger: { trigger: "[data-eco-list]", start: "top 80%" },
+      gsap.utils.toArray<HTMLElement>("[data-eco-item]", el).forEach((item) => {
+        const card = item.querySelector("[data-glass]");
+        if (card) scrubBuild(item, glassBuild(card));
       });
     });
   }, []);
@@ -89,6 +106,7 @@ export function Ecosystem() {
                   style={{ strokeWidth: 1.5 }}
                 />
                 <line
+                  data-eco-flow
                   className={s.flow}
                   x1={CX}
                   y1={CY}
@@ -109,8 +127,13 @@ export function Ecosystem() {
             style={{ left: `${CX}%`, top: `${CY}%` }}
           >
             <span className={`${s.pulse} absolute inset-0 rounded-full bg-[#9956f6]/35 blur-2xl`} />
-            <span className="absolute inset-2 rounded-full border border-[#9956f6]/40 bg-[#0d0d0d]/80 backdrop-blur" />
-            <MindSchoolMark className="relative size-16" />
+            <span data-eco-disc className="absolute inset-2 rounded-full bg-[#0d0d0d]/85 backdrop-blur" />
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-2 size-[calc(100%-1rem)] -rotate-90">
+              <circle data-eco-ring cx="50" cy="50" r="49" fill="none" stroke="rgba(181,123,255,0.7)" strokeWidth="1" pathLength={1} strokeDasharray={1} />
+            </svg>
+            <div data-eco-mark className="relative">
+              <MindSchoolMark className="size-16" />
+            </div>
           </div>
 
           {ACTORS.map((a) => (

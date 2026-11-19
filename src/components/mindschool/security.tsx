@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass } from "./devices";
-import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
+import { DESKTOP, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 
 /** Mecanismos que existem no MindSchool hoje (sem certificações que não temos). */
 const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
@@ -27,39 +27,30 @@ const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
 export function Security() {
   const root = useRef<HTMLElement>(null);
 
-  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>) => {
+  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
+    const items = () => gsap.utils.toArray<HTMLElement>("[data-sec-item]", el);
     mm.add(DESKTOP, () => {
+      // escudo e lista montam-se na mesma timeline: o escudo desenha-se e cada
+      // bloco de dados que entra corresponde a um mecanismo a ser construído
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: "[data-shield]", start: "top 80%", end: "bottom 40%", scrub: 1 },
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: { trigger: "[data-sec-grid]", start: "top 75%", end: "bottom 65%", scrub: 0.8 },
       });
-      tl.fromTo("[data-shield-path]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 })
-        .fromTo("[data-shield-ring]", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.15, duration: 0.6 }, 0.1)
-        .from("[data-shield-block]", { scale: 0, opacity: 0, stagger: 0.05, duration: 0.4, ease: "back.out(2)" }, 0.4)
-        .from("[data-shield-fill]", { opacity: 0, duration: 0.4 }, 0.8);
-      gsap.from("[data-sec-item]", {
-        opacity: 0,
-        x: 40,
-        stagger: 0.08,
-        duration: 0.7,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "[data-sec-list]", start: "top 75%" },
-      });
+      tl.fromTo("[data-shield-ring]", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.15, duration: 0.5 }, 0)
+        .fromTo("[data-shield-path]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9 }, 0.1)
+        .fromTo("[data-shield-fill]", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9)
+        .fromTo("[data-shield-block]", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1, stagger: 0.12, duration: 0.25 }, 1.0);
+      items().forEach((item, i) => tl.add(glassBuild(item), 0.3 + i * 0.2));
     });
     mm.add(MOBILE, () => {
-      gsap.from("[data-sec-item]", {
-        opacity: 0,
-        y: 24,
-        stagger: 0.06,
-        duration: 0.6,
-        scrollTrigger: { trigger: "[data-sec-list]", start: "top 85%" },
-      });
+      items().forEach((item) => scrubBuild(item, glassBuild(item)));
     });
   }, []);
   useScene(root, setup);
 
   return (
     <section id="seguranca" ref={root} className="relative scroll-mt-20 overflow-hidden bg-[#0d0d0d] py-24 text-white lg:py-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div data-sec-grid className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Segurança</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">

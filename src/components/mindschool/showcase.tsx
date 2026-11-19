@@ -66,7 +66,8 @@ export function Showcase() {
             notes[i],
             { autoAlpha: 0, y: 24, filter: "blur(6px)" },
             { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.45, immediateRender: false },
-            `${at}+=0.32`,
+            // só depois de o texto anterior ter saído (0.35): nunca há dois textos sobrepostos
+            `${at}+=0.4`,
           )
           .to("[data-rail-fill]", { scaleY: i / (n - 1), duration: 0.6 }, `${at}+=0.1`)
           .to(chapters[i - 1], { opacity: 0.4, x: 0, duration: 0.3 }, `${at}+=0.2`)

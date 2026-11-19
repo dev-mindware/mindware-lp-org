@@ -10,8 +10,8 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { Glass, MindSchoolMark } from "./devices";
-import { DESKTOP, MOBILE, deltaToCenter, gsap, useScene } from "./motion";
+import { Glass } from "./devices";
+import { DESKTOP, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 
 const MODULES: { icon: LucideIcon; title: string; text: string; tags: string[] }[] = [
   {
@@ -62,49 +62,48 @@ export function Solution() {
       const core = el.querySelector("[data-solution-core]") as HTMLElement;
 
       const tl = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
         scrollTrigger: {
           trigger: "[data-solution-stage]",
           start: "top top",
-          end: "+=150%",
-          scrub: 1,
+          end: "+=190%",
+          scrub: 0.8,
           pin: true,
-          invalidateOnRefresh: true,
         },
       });
+      // medido antes de qualquer transformação: é só a origem curta da entrada
+      const origins = panels.map((p) => deltaToCenter(p, core));
 
-      tl.from("[data-solution-title] > *", { opacity: 0, y: 50, rotateX: -50, stagger: 0.12, duration: 0.5 }, 0)
-        .fromTo(core, { scale: 1.6, opacity: 1 }, { scale: 0.6, opacity: 0, duration: 0.6, ease: "power2.in" }, 0.35)
-        .from(
-          panels,
+      // o título escreve-se frase a frase
+      tl.fromTo(
+        "[data-solution-title] > *",
+        { opacity: 0, y: 40, rotateX: -45 },
+        { opacity: 1, y: 0, rotateX: 0, stagger: 0.18, duration: 0.45 },
+        0,
+      );
+
+      // cada módulo desdobra-se a partir do centro, com um percurso curto (35%)
+      // para os painéis nunca se cruzarem, e constrói-se enquanto chega
+      panels.forEach((p, i) => {
+        const at = 0.55 + i * 0.16;
+        tl.fromTo(
+          p,
           {
-            x: (_i, p: HTMLElement) => deltaToCenter(p, core).x,
-            y: (_i, p: HTMLElement) => deltaToCenter(p, core).y,
-            z: -400,
-            rotateX: 35,
-            rotateY: (i: number) => (i % 3 === 0 ? 40 : i % 3 === 2 ? -40 : 0),
-            scale: 0.3,
-            opacity: 0,
-            stagger: 0.06,
-            duration: 1,
-            ease: "power3.out",
+            x: origins[i].x * 0.35,
+            y: origins[i].y * 0.35,
+            z: -180,
+            rotateX: 18,
+            opacity: 0.001,
           },
-          0.5,
-        )
-        // "exploded UI": os painéis afastam-se e voltam a encaixar
-        .to(panels, { z: 60, stagger: { each: 0.03, from: "center" }, duration: 0.3, ease: "sine.inOut" }, 1.55)
-        .to(panels, { z: 0, duration: 0.3, ease: "sine.inOut" }, 1.85);
+          { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          at,
+        ).add(glassBuild(p), at + 0.05);
+      });
+      tl.to({}, { duration: 0.35 });
     });
 
     mm.add(MOBILE, () => {
-      gsap.from("[data-module]", {
-        opacity: 0,
-        y: 40,
-        scale: 0.96,
-        stagger: 0.08,
-        duration: 0.7,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "[data-module-grid]", start: "top 80%" },
-      });
+      gsap.utils.toArray<HTMLElement>("[data-module]", el).forEach((p) => scrubBuild(p, glassBuild(p)));
     });
   }, []);
   useScene(root, setup);
@@ -129,19 +128,13 @@ export function Solution() {
           </h2>
 
           <div className="relative mt-12 [perspective:1400px] lg:mt-14">
-            <div
-              data-solution-core
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden size-28 -translate-x-1/2 -translate-y-1/2 opacity-0 lg:block"
-            >
-              <span className="absolute inset-0 rounded-full bg-[#9956f6]/40 blur-3xl" />
-              <MindSchoolMark className="relative size-28" />
-            </div>
+            {/* centro de onde os módulos se desdobram (só referência de posição) */}
+            <span data-solution-core aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-px" />
 
             <div data-module-grid className="grid gap-4 [transform-style:preserve-3d] sm:grid-cols-2 lg:grid-cols-3">
               {MODULES.map((m) => (
                 <div key={m.title} data-module className="will-change-transform">
-                  <Glass className="h-full p-6 transition-colors hover:border-[#9956f6]/40">
+                  <Glass className="h-full p-6">
                     <div className="flex items-start justify-between">
                       <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-[#9956f6] to-[#5b2bb0] shadow-[0_8px_24px_-6px_rgba(153,86,246,0.8)]">
                         <m.icon className="size-5" />

@@ -21,20 +21,27 @@ export function Transformation() {
         { opacity: 0.12 },
         { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: "[data-statement]", start, end, scrub: true } },
       );
+    // a linha divisória desenha-se e cada mensagem escreve-se da esquerda para a direita
+    const messages = (start: string, end: string) =>
+      gsap
+        .timeline({
+          defaults: { ease: "power2.inOut" },
+          scrollTrigger: { trigger: "[data-msgs]", start, end, scrub: 0.8 },
+        })
+        .fromTo("[data-msgs-line]", { scaleX: 0 }, { scaleX: 1, duration: 0.6 }, 0)
+        .fromTo(
+          "[data-msg]",
+          { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", stagger: 0.3, duration: 0.5 },
+          0.3,
+        );
     mm.add(DESKTOP, () => {
       words("top 80%", "bottom 45%");
-      gsap.from("[data-msg]", {
-        opacity: 0,
-        y: 30,
-        filter: "blur(6px)",
-        stagger: 0.25,
-        duration: 1.1,
-        ease: "power2.out",
-        scrollTrigger: { trigger: "[data-msgs]", start: "top 80%" },
-      });
+      messages("top 85%", "bottom 70%");
     });
     mm.add(MOBILE, () => {
       words("top 85%", "bottom 60%");
+      messages("top 90%", "bottom 80%");
     });
   }, []);
   useScene(root, setup);
@@ -50,7 +57,8 @@ export function Transformation() {
             </span>
           ))}
         </p>
-        <div data-msgs className="mt-14 grid gap-6 border-t border-white/10 pt-10 sm:grid-cols-3">
+        <div data-msgs className="relative mt-14 grid gap-6 pt-10 sm:grid-cols-3">
+          <span data-msgs-line aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-[#9956f6] via-white/20 to-white/5" />
           {MESSAGES.map((m, i) => (
             <p key={m} data-msg className="text-lg leading-snug text-white/70">
               <span className="mb-3 block font-mono text-xs text-[#b57bff]">0{i + 1}</span>

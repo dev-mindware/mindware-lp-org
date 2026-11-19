@@ -164,7 +164,12 @@ export function Tablet({
   );
 }
 
-/** Painel de vidro (liquid glass) usado nas cenas. */
+/**
+ * Painel de vidro (liquid glass) usado nas cenas. Tem três camadas que a
+ * animação de construção (`glassBuild`) revela por ordem: a aresta luminosa
+ * (`data-glass-edge`), a superfície de vidro (`data-glass-surface`) e o
+ * conteúdo (`data-glass-content`). Sem JavaScript tudo fica visível.
+ */
 export function Glass({
   children,
   className,
@@ -173,17 +178,22 @@ export function Glass({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset,0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl",
-        className,
-      )}
-    >
+    <div data-glass className={cn("relative rounded-2xl", className)}>
       <div
+        data-glass-surface
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(140deg,rgba(255,255,255,0.10),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] border border-white/10 bg-white/[0.04] shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset,0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(255,255,255,0.10),transparent_40%)]" />
+      </div>
+      <span
+        data-glass-edge
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#c9a2ff]/80 opacity-0 shadow-[0_0_24px_rgba(153,86,246,0.55),inset_0_0_18px_rgba(153,86,246,0.25)]"
       />
-      <div className="relative">{children}</div>
+      <div data-glass-content className="relative">
+        {children}
+      </div>
     </div>
   );
 }

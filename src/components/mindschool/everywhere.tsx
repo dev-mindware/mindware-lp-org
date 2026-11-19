@@ -17,21 +17,24 @@ export function Everywhere() {
   const root = useRef<HTMLElement>(null);
 
   const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>) => {
+    // a composição monta-se com o scroll: o portátil abre e liga-se, depois o
+    // tablet entra pela esquerda e os telemóveis pela direita, cada um no seu lugar
+    const assemble = (dx: number) =>
+      gsap
+        .timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: { trigger: "[data-devices]", start: "top 85%", end: "center 55%", scrub: 0.8 },
+        })
+        .fromTo("[data-dev-laptop]", { rotateX: 32, opacity: 0.001, y: 40 }, { rotateX: 0, opacity: 1, y: 0, duration: 0.5 }, 0)
+        .fromTo("[data-dev-power]", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 0.35)
+        .fromTo("[data-dev-tablet]", { x: -dx, rotateY: 30, opacity: 0.001 }, { x: 0, rotateY: 10, opacity: 1, duration: 0.45 }, 0.55)
+        .fromTo("[data-dev-phone-a]", { x: dx, rotateY: -30, opacity: 0.001 }, { x: 0, rotateY: -10, opacity: 1, duration: 0.45 }, 0.7)
+        .fromTo("[data-dev-phone-b]", { x: dx * 1.2, rotateY: -24, opacity: 0.001 }, { x: 0, rotateY: -6, opacity: 1, duration: 0.45 }, 0.82);
     mm.add(DESKTOP, () => {
-      const st = { trigger: "[data-devices]", start: "top bottom", end: "bottom top", scrub: 1 };
-      gsap.fromTo("[data-dev-laptop]", { y: 80, rotateX: 18 }, { y: -40, rotateX: 0, ease: "none", scrollTrigger: st });
-      gsap.fromTo("[data-dev-tablet]", { y: 200, rotateY: 28, x: -40 }, { y: -80, rotateY: 12, x: 0, ease: "none", scrollTrigger: st });
-      gsap.fromTo("[data-dev-phone-a]", { y: 260, rotateY: -30 }, { y: -120, rotateY: -12, ease: "none", scrollTrigger: st });
-      gsap.fromTo("[data-dev-phone-b]", { y: 340, rotateY: -20 }, { y: -40, rotateY: -6, ease: "none", scrollTrigger: st });
+      assemble(220);
     });
     mm.add(MOBILE, () => {
-      gsap.from("[data-dev]", {
-        opacity: 0,
-        y: 40,
-        stagger: 0.1,
-        duration: 0.8,
-        scrollTrigger: { trigger: "[data-devices]", start: "top 80%" },
-      });
+      assemble(80);
     });
   }, []);
   useScene(root, setup);
@@ -62,6 +65,8 @@ export function Everywhere() {
           <div data-dev data-dev-laptop className="relative z-10 mx-auto w-full will-change-transform lg:w-[78%]">
             <Laptop>
               <ScreenImage shot={SHOTS.relatorios} sizes="(min-width: 1024px) 780px, 100vw" />
+              {/* ecrã desligado, que se acende ao montar a cena */}
+              <div data-dev-power aria-hidden="true" className="absolute inset-0 z-[5] bg-[#050506] opacity-0" />
             </Laptop>
           </div>
           <div

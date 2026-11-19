@@ -33,6 +33,58 @@ export function useScene(
   }, [scope, setup]);
 }
 
+/**
+ * "Constrói" um painel `Glass`: a aresta luminosa desenha-se a partir do canto,
+ * o vidro preenche-se de cima para baixo, o conteúdo entra por camadas e a
+ * aresta apaga-se. Devolve uma timeline sem ScrollTrigger própria, para ser
+ * encaixada (`tl.add`) numa cena com scrub ou ligada ao scroll com `scrubBuild`.
+ * Os filhos marcados com `data-build` entram um a um; sem marcação entram os
+ * filhos directos do conteúdo.
+ */
+export function glassBuild(card: Element) {
+  const edge = card.querySelector("[data-glass-edge]");
+  const surface = card.querySelector("[data-glass-surface]");
+  const marked = card.querySelectorAll("[data-build]");
+  const parts = marked.length ? marked : card.querySelectorAll("[data-glass-content] > *");
+
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+  if (edge) {
+    tl.fromTo(
+      edge,
+      { opacity: 1, clipPath: "inset(0% 100% 100% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5 },
+    );
+  }
+  if (surface) {
+    tl.fromTo(
+      surface,
+      { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45 },
+      0.3,
+    );
+  }
+  if (parts.length) {
+    tl.fromTo(
+      parts,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: "power2.out" },
+      0.5,
+    );
+  }
+  if (edge) tl.to(edge, { opacity: 0, duration: 0.3 }, ">-0.05");
+  return tl;
+}
+
+/** Liga uma timeline de construção ao scroll do próprio elemento (scrub). */
+export function scrubBuild(
+  el: Element,
+  build: gsap.core.Timeline,
+  start = "top 90%",
+  end = "top 55%",
+) {
+  return gsap.timeline({ scrollTrigger: { trigger: el, start, end, scrub: 0.6 } }).add(build);
+}
+
 /** Deslocamento (px) que leva o centro de `el` ao centro de `target`. */
 export function deltaToCenter(el: Element, target: Element) {
   const a = el.getBoundingClientRect();
