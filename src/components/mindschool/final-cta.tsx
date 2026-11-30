@@ -14,7 +14,7 @@ const INSTITUTION_TYPES = [
   "Escola pública",
   "Instituto médio / técnico-profissional",
   "Centro de formação",
-  "Grupo com várias escolas",
+  "Grupo com várias instituições",
 ];
 const STUDENT_RANGES = ["Até 300 alunos", "301 a 800 alunos", "801 a 1.500 alunos", "Mais de 1.500 alunos"];
 const INTERESTS = [
@@ -22,7 +22,7 @@ const INTERESTS = [
   "Notas e pautas",
   "Secretaria e documentos",
   "Portal dos encarregados",
-  "Tudo: gestão completa da escola",
+  "Tudo: gestão completa da instituição",
 ];
 
 const EMPTY = {
@@ -136,7 +136,7 @@ export function FinalCta() {
             A sua instituição está pronta para evoluir?
           </h2>
           <p className="mt-5 max-w-md text-lg text-white/65">
-            Conheça uma nova forma de gerir a sua escola com o MindSchool. Mostramos o
+            Conheça uma nova forma de gerir a sua instituição com o MindSchool. Mostramos o
             sistema com os casos reais da sua instituição.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -192,7 +192,7 @@ export function FinalCta() {
 
               <div className="space-y-2">
                 <label htmlFor="ms-company" className={label}>Nome da instituição</label>
-                <Input id="ms-company" name="company" required placeholder="Ex.: Colégio Horizonte" value={form.company} onChange={onChange} className={field} />
+                <Input id="ms-company" name="company" required placeholder="Ex.: Instituto Horizonte" value={form.company} onChange={onChange} className={field} />
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">

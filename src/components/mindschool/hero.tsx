@@ -7,7 +7,7 @@ import { Laptop, MindSchoolMark, ScreenImage } from "./devices";
 import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
 import s from "./mindschool.module.css";
 
-const TITLE = "A gestão da sua escola nunca mais será a mesma.";
+const TITLE = "A gestão da sua instituição nunca mais será a mesma.";
 
 /** Partículas com posições fixas (sem aleatoriedade no render, para não divergir na hidratação). */
 const PARTICLES = Array.from({ length: 28 }, (_, i) => {

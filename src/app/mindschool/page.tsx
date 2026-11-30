@@ -18,9 +18,9 @@ import {
   Transformation,
 } from "@/components/mindschool";
 
-const TITLE = "MindSchool | Software de Gestão Escolar em Angola";
+const TITLE = "MindSchool | Software de Gestão para Instituições de Ensino em Angola";
 const DESCRIPTION =
-  "Software de gestão escolar em Angola: propinas, matrículas, notas e pautas, secretaria, portal dos encarregados e prevenção do abandono escolar, num único sistema.";
+  "Software de gestão para escolas, colégios, institutos e centros de formação em Angola: propinas, matrículas, notas e pautas, secretaria, portal dos encarregados e prevenção do abandono escolar, num único sistema.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     "pautas trimestrais",
     "portal do encarregado de educação",
     "software para colégios Angola",
+    "software de gestão de instituições de ensino",
+    "gestão de institutos e centros de formação Angola",
     "MindSchool",
     "Mindware",
   ],
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Mindware",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/mindschool/financas.png", width: 2880, height: 1800, alt: "MindSchool — propinas e finanças da escola" }],
+    images: [{ url: "/mindschool/financas.png", width: 4320, height: 2700, alt: "MindSchool — propinas e finanças da instituição" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -97,14 +99,14 @@ export default function MindSchoolPage() {
         <Problem />
         <Solution />
         <Showcase />
-        <InlineCta text="Quer ver estes ecrãs com os dados da sua escola?" label="Experimentar demonstração" href={`#${DEMO_HASH}`} />
+        <InlineCta text="Quer ver estes ecrãs com os dados da sua instituição?" label="Experimentar demonstração" href={`#${DEMO_HASH}`} />
         <Ecosystem />
         <Features />
         <InlineCta text="Tem dúvidas sobre algum módulo?" label="Falar com a equipa" href={WHATSAPP_URL} />
         <Everywhere />
         <Security />
         <Plans />
-        <InlineCta text="Prefere uma apresentação para a direcção da escola?" label="Solicitar apresentação" href={`#${DEMO_HASH}`} />
+        <InlineCta text="Prefere uma apresentação para a direcção da instituição?" label="Solicitar apresentação" href={`#${DEMO_HASH}`} />
         <Transformation />
         <FinalCta />
       </main>

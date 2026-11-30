@@ -187,7 +187,7 @@ export function Problem() {
               O problema
             </p>
             <h2 data-problem-title className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-              Gerir uma escola não deveria ser complicado.
+              Gerir uma instituição de ensino não deveria ser complicado.
             </h2>
             <ul className="mt-7 space-y-3">
               {PAINS.map((p) => (

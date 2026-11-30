@@ -152,7 +152,7 @@ export const OTHER_PLANS: Plan[] = [
 ];
 
 export const ADDONS = [
-  { name: "Cobrança & comunicação por e-mail", monthly: 9500, text: "Lembretes de propinas, avisos e multas por e-mail com modelos da escola." },
+  { name: "Cobrança & comunicação por e-mail", monthly: 9500, text: "Lembretes de propinas, avisos e multas por e-mail com modelos da instituição." },
   { name: "+10 utilizadores", monthly: 5000, text: "Mais 10 contas internas (secretaria, professores, finanças)." },
   { name: "+200 alunos", monthly: 8000, text: "Mais 200 alunos sem mudar de plano." },
 ];

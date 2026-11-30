@@ -73,7 +73,7 @@ export function Ecosystem() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">O ecossistema</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-            Toda a comunidade escolar, ligada.
+            Toda a comunidade educativa, ligada.
           </h2>
           <p className="mt-4 text-white/60">
             Cada pessoa entra com a sua conta e vê apenas o que lhe diz respeito. A

@@ -35,7 +35,7 @@ const CARDS: Card[] = [
   {
     area: "Calendário",
     title: "Ano lectivo organizado",
-    text: "Períodos, feriados, avaliações e actividades da escola.",
+    text: "Períodos, feriados, avaliações e actividades da instituição.",
     shot: SHOTS.calendario,
     className: "",
   },

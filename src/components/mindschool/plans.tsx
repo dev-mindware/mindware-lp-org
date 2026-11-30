@@ -103,7 +103,7 @@ function PriceBlock({ plan, period, large }: { plan: Plan; period: Period; large
       <p className="mt-1 h-4 text-xs text-white/45">
         {period === "anual" && plan.monthly !== null
           ? `${formatKz(plan.monthly * ANNUAL_BILLED_MONTHS)} por ano, em vez de ${formatKz(plan.monthly * 12)}`
-          : "Facturação mensal, por escola"}
+          : "Facturação mensal, por instituição"}
       </p>
     </div>
   );
@@ -248,10 +248,10 @@ export function Plans() {
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Planos</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-              Um plano para cada escola.
+              Um plano para cada instituição.
             </h2>
             <p className="mt-4 text-white/60">
-              Comece pelo Essencial com {TRIAL_DAYS} dias grátis e suba de plano quando a escola crescer. Os dados vêm consigo.
+              Comece pelo Essencial com {TRIAL_DAYS} dias grátis e suba de plano quando a instituição crescer. Os dados vêm consigo.
             </p>
           </div>
           <PeriodToggle period={period} onChange={setPeriod} />
@@ -364,7 +364,7 @@ export function Plans() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-white/40">Valores mensais por escola. No pagamento anual paga 10 meses e usa 12.</p>
+          <p className="mt-6 text-xs text-white/40">Valores mensais por instituição. No pagamento anual paga 10 meses e usa 12.</p>
         </div>
       </div>
 

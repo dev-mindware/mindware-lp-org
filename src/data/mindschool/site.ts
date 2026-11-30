@@ -27,7 +27,7 @@ const desktop = (file: string, alt: string, scale: 2 | 3 = 2): Shot => ({
   alt,
 });
 
-/** Capturas reais do MindSchool (escola de demonstração, dados fictícios). */
+/** Capturas reais do MindSchool (instituição de demonstração, dados fictícios). */
 export const SHOTS = {
   // os ecrãs do portátil (hero e showcase) são capturados a 3x para aguentar o zoom da câmara
   dashboard: desktop("dashboard.png", "Painel de direcção do MindSchool com alunos, propinas e alertas", 3),
@@ -63,7 +63,7 @@ export const SHOWCASE = [
   {
     id: "painel",
     kicker: "01 · Direcção",
-    title: "A escola inteira num só painel",
+    title: "A instituição inteira num só painel",
     description:
       "Alunos activos, propinas cobradas, alunos em risco e as maiores dívidas, actualizados sem ninguém montar um relatório.",
     points: ["Indicadores do mês e do ano", "Dívidas por antiguidade", "Pedidos pendentes à secretaria"],

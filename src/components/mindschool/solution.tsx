@@ -17,7 +17,7 @@ const MODULES: { icon: LucideIcon; title: string; text: string; tags: string[] }
   {
     icon: Building2,
     title: "Gestão administrativa",
-    text: "Anos lectivos, turmas, salas, horários e calendário da escola.",
+    text: "Anos lectivos, turmas, salas, horários e calendário da instituição.",
     tags: ["Turmas", "Horários", "Calendário"],
   },
   {
@@ -120,7 +120,7 @@ export function Solution() {
             data-solution-title
             className="text-center text-4xl leading-[1.02] font-black tracking-tight [perspective:800px] sm:text-5xl lg:text-6xl"
           >
-            <span className="inline-block">Uma escola.</span>{" "}
+            <span className="inline-block">Uma instituição.</span>{" "}
             <span className="inline-block">Um ecossistema.</span>{" "}
             <span className="inline-block bg-gradient-to-r from-[#c9a2ff] to-[#9956f6] bg-clip-text text-transparent">
               Controlo total.

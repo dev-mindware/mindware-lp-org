@@ -7,7 +7,7 @@ const STATEMENT = "Mais organização para quem ensina. Mais controlo para quem 
 const MESSAGES = [
   "Menos processos manuais.",
   "Mais visibilidade sobre a instituição.",
-  "Melhor organização da comunidade escolar.",
+  "Melhor organização da comunidade educativa.",
 ];
 
 /** Cena 09 — The Transformation: tipografia que se acende palavra a palavra, ao ritmo do scroll. */

@@ -15,7 +15,7 @@ import { DESKTOP, EASE, MOBILE, glassBuild, gsap, scrubBuild, useScene } from ".
 
 /** Mecanismos que existem no MindSchool hoje (sem certificações que não temos). */
 const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Building, title: "Dados isolados por escola", text: "Cada instituição só acede aos seus registos, garantido na própria base de dados." },
+  { icon: Building, title: "Dados isolados por instituição", text: "Cada instituição só acede aos seus registos, garantido na própria base de dados." },
   { icon: UserCog, title: "Permissões por papel", text: "Direcção, secretaria, finanças, professores e famílias com acessos distintos." },
   { icon: Fingerprint, title: "Dupla autenticação", text: "Código de verificação ou passkey para proteger contas com mais acesso." },
   { icon: LockKeyhole, title: "Dados sensíveis encriptados", text: "Campos pessoais sensíveis são guardados encriptados, não em texto simples." },
@@ -54,7 +54,7 @@ export function Security() {
         <div>
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Segurança</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-            Os dados da sua escola, protegidos.
+            Os dados da sua instituição, protegidos.
           </h2>
           <p className="mt-4 text-white/60">
             Notas, propinas e dados pessoais de menores exigem cuidado. A segurança faz

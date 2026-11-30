@@ -96,7 +96,7 @@ export function Showcase() {
           Não é uma maquete. É o MindSchool verdadeiro.
         </h2>
         <p className="mt-4 max-w-2xl text-white/60">
-          Ecrãs reais do sistema, com os dados fictícios da escola de demonstração.
+          Ecrãs reais do sistema, com os dados fictícios da instituição de demonstração.
         </p>
       </div>
 
