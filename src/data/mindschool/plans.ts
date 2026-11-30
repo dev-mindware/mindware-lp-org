@@ -102,7 +102,10 @@ export const SCHOOL_PLANS: Plan[] = [
   },
 ];
 
-/** Opções de entrada com preço ainda provisório: mostradas sem preço. */
+/**
+ * Opções de entrada. O Cobrança fica sem preço (provisório no catálogo); o
+ * Centro de Formação mostra o preço por decisão comercial.
+ */
 export const OTHER_PLANS: Plan[] = [
   {
     code: "cobranca",
@@ -128,7 +131,7 @@ export const OTHER_PLANS: Plan[] = [
   {
     code: "centro_formacao",
     name: "Centro de Formação",
-    monthly: null,
+    monthly: 12000,
     tagline: "Feito para cursos livres, idiomas e formação profissional.",
     audience: "Centros de formação, escolas de idiomas e de informática, cursos de curta duração.",
     limits: ["300 formandos", "10 utilizadores", "20 formadores", "20 turmas ou edições", "3 GB de armazenamento"],

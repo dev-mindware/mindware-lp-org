@@ -332,6 +332,12 @@ export function Plans() {
                 <div>
                   <h3 className="text-lg font-black">{plan.name}</h3>
                   <p className="mt-1 text-sm text-white/60">{plan.tagline}</p>
+                  {plan.monthly !== null ? (
+                    <p className="mt-2 text-sm font-bold text-white">
+                      <PriceCounter value={shownMonthly(plan, period) ?? plan.monthly} />
+                      <span className="ml-1 font-medium text-white/50">/mês</span>
+                    </p>
+                  ) : null}
                 </div>
                 <button
                   type="button"
