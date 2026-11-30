@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass, MindSchoolMark } from "./devices";
-import { DESKTOP, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 import s from "./mindschool.module.css";
 
 /** Intervenientes com acesso próprio no MindSchool (só o que está implementado). */
@@ -36,7 +36,7 @@ export function Ecosystem() {
       const nodes = gsap.utils.toArray<HTMLElement>("[data-eco-node]", el);
 
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: EASE.move },
         scrollTrigger: { trigger: "[data-eco-map]", start: "top 80%", end: "bottom 70%", scrub: 0.8 },
       });
 

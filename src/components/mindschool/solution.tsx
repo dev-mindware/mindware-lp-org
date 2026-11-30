@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass } from "./devices";
-import { DESKTOP, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 
 const MODULES: { icon: LucideIcon; title: string; text: string; tags: string[] }[] = [
   {
@@ -62,7 +62,7 @@ export function Solution() {
       const core = el.querySelector("[data-solution-core]") as HTMLElement;
 
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: EASE.move },
         scrollTrigger: {
           trigger: "[data-solution-stage]",
           start: "top top",
@@ -95,7 +95,7 @@ export function Solution() {
             rotateX: 18,
             opacity: 0.001,
           },
-          { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1, duration: 0.7, ease: EASE.enter },
           at,
         ).add(glassBuild(p), at + 0.05);
       });

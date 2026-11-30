@@ -6,7 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { SHOTS, type Shot } from "@/data/mindschool/site";
-import { DESKTOP, MOBILE, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, gsap, scrubBuild, useScene } from "./motion";
 
 type Card = { area: string; title: string; text: string; shot: Shot; className: string };
 
@@ -91,7 +91,7 @@ export function Features() {
       // do canto, a moldura preenche-se, a captura assenta e o texto entra.
       // Só se anima clip-path e opacidade (a inclinação do botão fica intacta).
       gsap.utils.toArray<HTMLElement>("[data-card]", el).forEach((card, i) => {
-        const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+        const tl = gsap.timeline({ defaults: { ease: EASE.move } });
         tl.fromTo(
           card.querySelector("[data-card-frame]"),
           { clipPath: "inset(0% 100% 100% 0% round 16px)" },
@@ -101,13 +101,13 @@ export function Features() {
           .fromTo(
             card.querySelector("[data-card-media]"),
             { opacity: 0, scale: 1.12 },
-            { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" },
+            { opacity: 1, scale: 1, duration: 0.6, ease: EASE.enter },
             0.2,
           )
           .fromTo(
             card.querySelectorAll("[data-card-text]"),
             { opacity: 0, y: y },
-            { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: "power2.out" },
+            { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: EASE.enter },
             0.45,
           );
         // cartões lado a lado constroem-se em cascata

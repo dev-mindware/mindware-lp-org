@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ProductHeader, Footer } from "@/components/layout";
 import { WHATSAPP_URL } from "@/constants/site";
 import { DEMO_HASH, LOGIN_URL, MINDSCHOOL_NAV } from "@/data/mindschool/site";
+import { SCHOOL_PLANS } from "@/data/mindschool/plans";
 import {
   Ecosystem,
   Everywhere,
@@ -9,6 +10,7 @@ import {
   FinalCta,
   Hero,
   InlineCta,
+  Plans,
   Problem,
   Security,
   Showcase,
@@ -61,6 +63,13 @@ const schema = {
   operatingSystem: "Web",
   url: "https://mindware.ao/mindschool",
   description: DESCRIPTION,
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "AOA",
+    lowPrice: String(Math.min(...SCHOOL_PLANS.flatMap((p) => (p.monthly === null ? [] : [p.monthly])))),
+    highPrice: String(Math.max(...SCHOOL_PLANS.flatMap((p) => (p.monthly === null ? [] : [p.monthly])))),
+    offerCount: String(SCHOOL_PLANS.length),
+  },
   featureList: [
     "Gestão de propinas, facturas e comprovativos",
     "Matrículas e processos dos alunos",
@@ -94,6 +103,7 @@ export default function MindSchoolPage() {
         <InlineCta text="Tem dúvidas sobre algum módulo?" label="Falar com a equipa" href={WHATSAPP_URL} />
         <Everywhere />
         <Security />
+        <Plans />
         <InlineCta text="Prefere uma apresentação para a direcção da escola?" label="Solicitar apresentação" href={`#${DEMO_HASH}`} />
         <Transformation />
         <FinalCta />

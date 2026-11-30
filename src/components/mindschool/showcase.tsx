@@ -4,7 +4,7 @@ import { useCallback, useRef } from "react";
 import { Check } from "lucide-react";
 import { SHOWCASE } from "@/data/mindschool/site";
 import { Glass, Laptop, ScreenImage } from "./devices";
-import { DESKTOP, gsap, useScene } from "./motion";
+import { DESKTOP, EASE, gsap, useScene } from "./motion";
 
 /**
  * Cena 04 — Product Showcase. No desktop o portátil fica fixo e o ecrã muda
@@ -28,19 +28,19 @@ export function Showcase() {
       gsap.set("[data-sweep]", { xPercent: -130 });
 
       const tl = gsap.timeline({
-        defaults: { ease: "power3.inOut" },
+        defaults: { ease: EASE.move },
         scrollTrigger: {
           trigger: "[data-showcase-stage]",
           start: "top top",
           end: `+=${n * 100}%`,
           scrub: 0.6,
           pin: true,
-          snap: { snapTo: "labels", duration: { min: 0.25, max: 0.7 }, delay: 0.05, ease: "power2.inOut" },
+          snap: { snapTo: "labels", duration: { min: 0.25, max: 0.7 }, delay: 0.05, ease: EASE.move },
         },
       });
 
       // entrada: o portátil vem do fundo e roda para a frente
-      tl.from("[data-showcase-laptop]", { rotateX: 24, rotateY: -22, z: -260, autoAlpha: 0.3, duration: 0.7, ease: "power3.out" })
+      tl.from("[data-showcase-laptop]", { rotateX: 24, rotateY: -22, z: -260, autoAlpha: 0.3, duration: 0.7, ease: EASE.enter })
         .from("[data-showcase-nav]", { autoAlpha: 0, x: 30, duration: 0.5 }, "<0.2")
         .from(notes[0], { autoAlpha: 0, y: 24, filter: "blur(6px)", duration: 0.5 }, "<0.1")
         .addLabel("c0")
@@ -50,29 +50,30 @@ export function Showcase() {
         const at = `c${i - 1}+=${HOLD}`;
         tl
           // a câmara aproxima-se e um reflexo de luz atravessa o vidro
-          .to("[data-showcase-laptop]", { scale: 1.035, duration: 0.45, ease: "power2.inOut" }, at)
-          .fromTo("[data-sweep]", { xPercent: -130 }, { xPercent: 230, duration: 0.75, ease: "power2.inOut", immediateRender: false }, at)
+          .to("[data-showcase-laptop]", { scale: 1.035, duration: 0.45, ease: EASE.move }, at)
+          .fromTo("[data-sweep]", { xPercent: -130 }, { xPercent: 230, duration: 0.75, ease: EASE.move, immediateRender: false }, at)
           // ecrã anterior recua e desfoca; o novo entra nítido
-          .to(screens[i - 1], { autoAlpha: 0, scale: 0.965, filter: "blur(8px)", duration: 0.5 }, `${at}+=0.12`)
+          // saídas aceleram e duram ~70% das entradas; entradas desaceleram e assentam
+          .to(screens[i - 1], { autoAlpha: 0, scale: 0.965, filter: "blur(8px)", duration: 0.42, ease: EASE.exit }, `${at}+=0.12`)
           .fromTo(
             screens[i],
             { autoAlpha: 0, scale: 1.06, filter: "blur(12px)" },
-            { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.6, immediateRender: false },
+            { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: EASE.enter, immediateRender: false },
             `${at}+=0.18`,
           )
           // texto e navegação de capítulos
-          .to(notes[i - 1], { autoAlpha: 0, y: -24, filter: "blur(6px)", duration: 0.35 }, at)
+          .to(notes[i - 1], { autoAlpha: 0, y: -24, filter: "blur(6px)", duration: 0.3, ease: EASE.exit }, at)
           .fromTo(
             notes[i],
             { autoAlpha: 0, y: 24, filter: "blur(6px)" },
-            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.45, immediateRender: false },
+            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: EASE.enter, immediateRender: false },
             // só depois de o texto anterior ter saído (0.35): nunca há dois textos sobrepostos
             `${at}+=0.4`,
           )
           .to("[data-rail-fill]", { scaleY: i / (n - 1), duration: 0.6 }, `${at}+=0.1`)
           .to(chapters[i - 1], { opacity: 0.4, x: 0, duration: 0.3 }, `${at}+=0.2`)
           .to(chapters[i], { opacity: 1, x: 6, duration: 0.3 }, `${at}+=0.3`)
-          .to("[data-showcase-laptop]", { scale: 1, duration: 0.45, ease: "power2.inOut" }, `${at}+=0.5`)
+          .to("[data-showcase-laptop]", { scale: 1, duration: 0.45, ease: EASE.move }, `${at}+=0.5`)
           .addLabel(`c${i}`)
           .to(pans[i], { scale: 1.045, yPercent: -1.5, ease: "none", duration: HOLD }, `c${i}`);
       }
@@ -81,8 +82,8 @@ export function Showcase() {
       tl.fromTo("[data-showcase-tilt]", { rotateY: -12 }, { rotateY: -3, ease: "none", duration: tl.duration() }, 0);
 
       // saída: a câmara afasta-se
-      tl.to("[data-showcase-laptop]", { scale: 0.86, y: -50, autoAlpha: 0, duration: 0.6 }, `c${n - 1}+=${HOLD}`)
-        .to(["[data-showcase-nav]", notes[n - 1]], { autoAlpha: 0, y: -20, duration: 0.4 }, "<");
+      tl.to("[data-showcase-laptop]", { scale: 0.86, y: -50, autoAlpha: 0, duration: 0.5, ease: EASE.exit }, `c${n - 1}+=${HOLD}`)
+        .to(["[data-showcase-nav]", notes[n - 1]], { autoAlpha: 0, y: -20, duration: 0.35, ease: EASE.exit }, "<");
     });
   }, []);
   useScene(root, setup);

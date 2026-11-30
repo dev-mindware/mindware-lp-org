@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass, MindSchoolMark } from "./devices";
-import { DESKTOP, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 
 /**
  * Fragmentos da gestão dispersa. Ficam só na metade direita do ecrã (left ≥ 52%),
@@ -62,7 +62,7 @@ export function Problem() {
       const core = el.querySelector("[data-core]") as HTMLElement;
 
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: EASE.move },
         scrollTrigger: {
           trigger: "[data-problem-stage]",
           start: "top top",
@@ -74,11 +74,11 @@ export function Problem() {
       });
 
       // 1. o texto escreve-se
-      tl.fromTo("[data-problem-kicker], [data-problem-title]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.3 }, 0)
+      tl.fromTo("[data-problem-kicker], [data-problem-title]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.3, ease: EASE.enter }, 0)
         .fromTo(
           "[data-pain]",
           { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
-          { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", stagger: 0.12, duration: 0.35 },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", stagger: { amount: 0.5 }, duration: 0.35, ease: EASE.enter },
           0.2,
         );
 
@@ -97,23 +97,24 @@ export function Problem() {
           opacity: 0,
           stagger: 0.05,
           duration: 0.8,
-          ease: "power3.in",
+          ease: EASE.exit,
         },
         1.7,
       )
         // 4. o texto sai antes de o logótipo nascer
-        .to("[data-problem-copy]", { opacity: 0, y: -30, duration: 0.35 }, 2.3)
+        .to("[data-problem-copy]", { opacity: 0, y: -30, duration: 0.25, ease: EASE.exit }, 2.3)
         // 5. o logótipo forma-se: anéis desenham-se, a marca revela-se do centro
+        //    e o brilho chega depois da marca (follow-through)
         .fromTo("[data-core-ring]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.12, duration: 0.6 }, 2.35)
-        .fromTo("[data-core-glow]", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6 }, 2.45)
         .fromTo(
           "[data-core-mark]",
           { clipPath: "circle(0% at 50% 50%)", scale: 0.85 },
-          { clipPath: "circle(75% at 50% 50%)", scale: 1, duration: 0.6 },
-          2.55,
+          { clipPath: "circle(75% at 50% 50%)", scale: 1, duration: 0.6, ease: EASE.enter },
+          2.45,
         )
+        .fromTo("[data-core-glow]", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: EASE.enter }, 2.55)
         // 6. a pergunta escreve-se palavra a palavra
-        .fromTo("[data-answer-word]", { opacity: 0, y: 18 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.25 }, 2.85)
+        .fromTo("[data-answer-word]", { opacity: 0, y: 18 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.3, ease: EASE.enter }, 2.85)
         .to({}, { duration: 0.3 });
     });
 
@@ -121,7 +122,7 @@ export function Problem() {
       gsap.utils.toArray<HTMLElement>("[data-pain], [data-frag-chip], [data-problem-answer]", el).forEach((item) =>
         scrubBuild(
           item,
-          gsap.timeline().fromTo(item, { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out" }),
+          gsap.timeline().fromTo(item, { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", ease: EASE.enter }),
           "top 92%",
           "top 72%",
         ),

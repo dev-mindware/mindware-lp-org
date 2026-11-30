@@ -2,9 +2,22 @@
 
 import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
+import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, CustomEase);
+
+/**
+ * Linguagem de movimento única da página (personalidade "confiança": sem
+ * overshoot). Curvas emphasized do Material, como na skill motion-foundations:
+ * - `enter`: entra e assenta (desacelera);
+ * - `exit`: parte e desaparece (acelera), usado com ~70% da duração da entrada;
+ * - `move`: movimento ou transformação dentro do ecrã (in-out).
+ */
+CustomEase.create("ms-enter", "0.05,0.7,0.1,1");
+CustomEase.create("ms-exit", "0.3,0,0.8,0.15");
+CustomEase.create("ms-move", "0.2,0,0,1");
+export const EASE = { enter: "ms-enter", exit: "ms-exit", move: "ms-move" } as const;
 
 export { gsap, ScrollTrigger };
 
@@ -47,31 +60,36 @@ export function glassBuild(card: Element) {
   const marked = card.querySelectorAll("[data-build]");
   const parts = marked.length ? marked : card.querySelectorAll("[data-glass-content] > *");
 
-  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+  const tl = gsap.timeline();
+  // 1. a aresta desenha-se (movimento dentro do ecrã)
   if (edge) {
     tl.fromTo(
       edge,
       { opacity: 1, clipPath: "inset(0% 100% 100% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5 },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: EASE.move },
     );
   }
+  // 2. o vidro entra e assenta
   if (surface) {
     tl.fromTo(
       surface,
       { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
-      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45 },
-      0.3,
+      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: EASE.enter },
+      0.28,
     );
   }
+  // 3. o conteúdo chega depois do vidro (follow-through), em ordem de leitura,
+  //    com o stagger total limitado (≤ 0,6 da duração) para não arrastar
   if (parts.length) {
     tl.fromTo(
       parts,
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: "power2.out" },
-      0.5,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.35, ease: EASE.enter, stagger: { amount: Math.min(0.3, parts.length * 0.07) } },
+      0.45,
     );
   }
-  if (edge) tl.to(edge, { opacity: 0, duration: 0.3 }, ">-0.05");
+  // 4. a aresta sai mais depressa do que entrou
+  if (edge) tl.to(edge, { opacity: 0, duration: 0.3, ease: EASE.exit }, ">-0.05");
   return tl;
 }
 

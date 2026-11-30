@@ -4,7 +4,7 @@ import { useCallback, useRef } from "react";
 import { Globe, MonitorSmartphone, Smartphone } from "lucide-react";
 import { SHOTS } from "@/data/mindschool/site";
 import { Laptop, Phone, ScreenImage, Tablet } from "./devices";
-import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, gsap, useScene } from "./motion";
 
 const POINTS = [
   { icon: Globe, text: "Funciona no navegador, sem instalar nada" },
@@ -22,11 +22,11 @@ export function Everywhere() {
     const assemble = (dx: number) =>
       gsap
         .timeline({
-          defaults: { ease: "power3.out" },
+          defaults: { ease: EASE.enter },
           scrollTrigger: { trigger: "[data-devices]", start: "top 85%", end: "center 55%", scrub: 0.8 },
         })
         .fromTo("[data-dev-laptop]", { rotateX: 32, opacity: 0.001, y: 40 }, { rotateX: 0, opacity: 1, y: 0, duration: 0.5 }, 0)
-        .fromTo("[data-dev-power]", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 0.35)
+        .fromTo("[data-dev-power]", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: EASE.move }, 0.35)
         .fromTo("[data-dev-tablet]", { x: -dx, rotateY: 30, opacity: 0.001 }, { x: 0, rotateY: 10, opacity: 1, duration: 0.45 }, 0.55)
         .fromTo("[data-dev-phone-a]", { x: dx, rotateY: -30, opacity: 0.001 }, { x: 0, rotateY: -10, opacity: 1, duration: 0.45 }, 0.7)
         .fromTo("[data-dev-phone-b]", { x: dx * 1.2, rotateY: -24, opacity: 0.001 }, { x: 0, rotateY: -6, opacity: 1, duration: 0.45 }, 0.82);

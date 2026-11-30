@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass } from "./devices";
-import { DESKTOP, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
 
 /** Mecanismos que existem no MindSchool hoje (sem certificações que não temos). */
 const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
@@ -33,7 +33,7 @@ export function Security() {
       // escudo e lista montam-se na mesma timeline: o escudo desenha-se e cada
       // bloco de dados que entra corresponde a um mecanismo a ser construído
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: EASE.move },
         scrollTrigger: { trigger: "[data-sec-grid]", start: "top 75%", end: "bottom 65%", scrub: 0.8 },
       });
       tl.fromTo("[data-shield-ring]", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.15, duration: 0.5 }, 0)

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { DESKTOP, MOBILE, gsap, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, gsap, useScene } from "./motion";
 
 const STATEMENT = "Mais organização para quem ensina. Mais controlo para quem gere.";
 const MESSAGES = [
@@ -25,7 +25,7 @@ export function Transformation() {
     const messages = (start: string, end: string) =>
       gsap
         .timeline({
-          defaults: { ease: "power2.inOut" },
+          defaults: { ease: EASE.move },
           scrollTrigger: { trigger: "[data-msgs]", start, end, scrub: 0.8 },
         })
         .fromTo("[data-msgs-line]", { scaleX: 0 }, { scaleX: 1, duration: 0.6 }, 0)

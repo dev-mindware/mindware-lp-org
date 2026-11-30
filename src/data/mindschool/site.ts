@@ -9,7 +9,7 @@ export const MINDSCHOOL_NAV = [
   { name: "Produto", hash: "produto" },
   { name: "Ecossistema", hash: "ecossistema" },
   { name: "Funcionalidades", hash: "funcionalidades" },
-  { name: "Segurança", hash: "seguranca" },
+  { name: "Planos", hash: "planos" },
   { name: "Demonstração", hash: DEMO_HASH },
 ];
 
