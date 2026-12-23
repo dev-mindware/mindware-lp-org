@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_AO",
-    url: "https://mindware.ao/mindschool",
+    url: "https://www.mindware.ao/mindschool",
     siteName: "Mindware",
     title: TITLE,
     description: DESCRIPTION,
@@ -59,11 +59,11 @@ export const metadata: Metadata = {
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "@id": "https://mindware.ao/mindschool/#software",
+  "@id": "https://www.mindware.ao/mindschool/#software",
   name: "MindSchool",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
-  url: "https://mindware.ao/mindschool",
+  url: "https://www.mindware.ao/mindschool",
   description: DESCRIPTION,
   offers: {
     "@type": "AggregateOffer",
@@ -80,7 +80,7 @@ const schema = {
     "Prevenção do abandono escolar",
     "Relatórios financeiros e mapas do MED",
   ],
-  publisher: { "@type": "Organization", name: "Mindware", url: "https://mindware.ao" },
+  publisher: { "@type": "Organization", name: "Mindware", url: "https://www.mindware.ao" },
 };
 
 export default function MindSchoolPage() {

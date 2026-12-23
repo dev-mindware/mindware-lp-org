@@ -143,7 +143,7 @@ export async function sendLeadNotificationEmail(
   // Logótipo em anexo seguro via CID (sem dependência de domínios externos)
   const logoPath = path.join(process.cwd(), "public", "logo.png");
   const attachments = [];
-  let logoSrc = "https://mindware.ao/logo.png";
+  let logoSrc = "https://www.mindware.ao/logo.png";
 
   if (fs.existsSync(logoPath)) {
     attachments.push({
@@ -319,7 +319,7 @@ export async function sendLeadNotificationEmail(
                       A mente cria, <em>o código segue.</em>
                     </div>
                     <div style="font-size: 11px; color: #52525b; margin-top: 4px;">
-                      Luanda - Vila Alice, Angola • <a href="https://mindware.ao" style="color: #9956f6; text-decoration: none;">mindware.ao</a>
+                      Luanda - Vila Alice, Angola • <a href="https://www.mindware.ao" style="color: #9956f6; text-decoration: none;">mindware.ao</a>
                     </div>
                   </td>
                   <td align="right" style="vertical-align: middle; font-family: 'SF Mono', Consolas, monospace; font-size: 10px; color: #52525b; line-height: 1.5;">
@@ -356,7 +356,7 @@ ${payload.message}
 
 ---
 A mente cria, o código segue.
-Mindware Angola • https://mindware.ao
+Mindware Angola • https://www.mindware.ao
 Origem: ${meta?.ip || "N/A"}
   `.trim();
 

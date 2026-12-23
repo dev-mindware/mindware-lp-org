@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://mindware.ao/sitemap.xml",
-    host: "https://mindware.ao",
+    sitemap: "https://www.mindware.ao/sitemap.xml",
+    host: "https://www.mindware.ao",
   };
 }

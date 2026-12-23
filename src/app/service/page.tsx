@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Desenvolvimento de Websites e Branding em Angola | Mindware",
     description:
       "Websites profissionais de alta performance, branding estratégico e infraestrutura cloud para empresas em Angola. Pacote base por 132.514,00 Kz com add-ons de email corporativo e domínio.",
-    url: "https://mindware.ao/service",
+    url: "https://www.mindware.ao/service",
     images: [
       {
         url: "/og-image.png",
@@ -64,13 +64,13 @@ export default function ServicePage() {
     "@graph": [
       {
         "@type": "Service",
-        "@id": "https://mindware.ao/service/#service",
+        "@id": "https://www.mindware.ao/service/#service",
         name: "Desenvolvimento de Websites e Identidade Visual em Angola",
         serviceType: "Web Development & Brand Design",
         provider: {
           "@type": "Organization",
           name: "Mindware",
-          url: "https://mindware.ao",
+          url: "https://www.mindware.ao",
         },
         areaServed: {
           "@type": "Country",
@@ -83,7 +83,7 @@ export default function ServicePage() {
           price: "132514.00",
           priceCurrency: "AOA",
           availability: "https://schema.org/InStock",
-          url: "https://mindware.ao/service",
+          url: "https://www.mindware.ao/service",
           description:
             "Pacote base de Identidade Visual + Website Profissional + Hospedagem Cloud 1 Ano.",
         },
@@ -103,7 +103,7 @@ export default function ServicePage() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://mindware.ao/service/#faq",
+        "@id": "https://www.mindware.ao/service/#faq",
         mainEntity: [
           {
             "@type": "Question",
