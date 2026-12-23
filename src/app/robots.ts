@@ -6,16 +6,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/_next/",
-          "/api/",
-        ],
+        disallow: ["/api/"],
       },
       // Allow Google to crawl PDFs (Guia Fiscal Angola)
       {
         userAgent: "Googlebot",
         allow: ["/", "/*.pdf$"],
-        disallow: ["/_next/", "/api/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://mindware.ao/sitemap.xml",
