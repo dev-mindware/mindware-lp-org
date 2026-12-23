@@ -89,6 +89,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // ─── Blog Posts (known static paths from build) ──────────────────────────
     {
+      url: `${BASE_URL}/blog/como-escolher-software-gestao-escolar-angola`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/blog/categories/gestao-escolar`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.65,
+    },
+    {
       url: `${BASE_URL}/blog/como-ia-muda-aprendizado-programacao`,
       lastModified: now,
       changeFrequency: "yearly",
