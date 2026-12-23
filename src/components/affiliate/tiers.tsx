@@ -72,16 +72,13 @@ export function AffiliateTiers() {
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {tier.rational}
-                  </p>
                 </div>
               </StaggerItem>
             ))}
           </Stagger>
 
           <div className="space-y-6 lg:sticky lg:top-28">
-            {rankingShot ? (
+            {rankingShot?.src ? (
               <SoftwareFrame
                 label={rankingShot.label}
                 urlDisplay={rankingShot.urlDisplay}

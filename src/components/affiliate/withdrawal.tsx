@@ -34,7 +34,13 @@ export function AffiliateWithdrawal() {
           description="Valor mínimo de 8.000 Kz. Pedido analisado pela equipa — comprovativo anexado ao painel quando aprovado."
         />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div
+          className={
+            withdrawShot?.src
+              ? "mt-14 grid gap-12 lg:grid-cols-2 lg:items-center"
+              : "mx-auto mt-14 max-w-3xl space-y-6"
+          }
+        >
           <Stagger className="grid gap-4 sm:grid-cols-2">
             {WITHDRAWAL_STEPS.map((item) => (
               <StaggerItem key={item.step} variants={scaleIn}>
@@ -54,7 +60,7 @@ export function AffiliateWithdrawal() {
           </Stagger>
 
           <div className="space-y-6">
-            {withdrawShot ? (
+            {withdrawShot?.src ? (
               <SoftwareFrame
                 label={withdrawShot.label}
                 urlDisplay={withdrawShot.urlDisplay}

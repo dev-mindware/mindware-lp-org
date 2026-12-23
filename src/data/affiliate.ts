@@ -51,7 +51,6 @@ export type PartnerTier = {
   recurring: string;
   bonus: string;
   total: string;
-  rational: string;
   highlighted?: boolean;
 };
 
@@ -65,7 +64,6 @@ export const PARTNER_TIERS: PartnerTier[] = [
     recurring: "15%",
     bonus: "0%",
     total: "15%",
-    rational: "Alinhado com a entrada no mercado",
   },
   {
     id: "silver",
@@ -76,7 +74,6 @@ export const PARTNER_TIERS: PartnerTier[] = [
     recurring: "18%",
     bonus: "+2%",
     total: "20%",
-    rational: "Subida progressiva sem esgotar a margem cedo",
   },
   {
     id: "gold",
@@ -87,7 +84,6 @@ export const PARTNER_TIERS: PartnerTier[] = [
     recurring: "22%",
     bonus: "+5%",
     total: "27%",
-    rational: "Salto real face à Prata",
     highlighted: true,
   },
   {
@@ -99,7 +95,6 @@ export const PARTNER_TIERS: PartnerTier[] = [
     recurring: "26%",
     bonus: "+7%",
     total: "33%",
-    rational: "Nível estratégico de alto volume",
   },
   {
     id: "elite",
@@ -110,7 +105,6 @@ export const PARTNER_TIERS: PartnerTier[] = [
     recurring: "28%",
     bonus: "+10%",
     total: "38%",
-    rational: "Topo do programa — parceiros verdadeiramente estratégicos",
   },
 ];
 
@@ -270,3 +264,32 @@ export const SOFTWARE_SHOTS: SoftwareShot[] = [
     alt: "Fluxo de solicitação de levantamento (imagem em breve)",
   },
 ];
+
+export const GETTING_STARTED = [
+  {
+    step: "01",
+    title: "Crie a sua conta",
+    description:
+      "Registe-se no portal com nome, e-mail, telefone, banco e IBAN.",
+  },
+  {
+    step: "02",
+    title: "Indique clientes",
+    description:
+      "Apresente o Mindgest a empresas. Cada cliente activo conta para o seu nível.",
+  },
+  {
+    step: "03",
+    title: "Receba comissões",
+    description:
+      "Ficam pendentes 15 dias e depois pode levantar, a partir de 8.000 Kz.",
+  },
+] as const;
+
+/** Calculado sobre o plano SMART (11.998,22 Kz/mês) com pagamento mensal. */
+export const EARNINGS_EXAMPLES = [
+  { label: "1 cliente, primeiro pagamento (20%)", value: "2.399,64 Kz" },
+  { label: "1 cliente, cada mês seguinte no nível Base (15%)", value: "1.799,73 Kz" },
+  { label: "1 cliente, cada mês seguinte no nível Elite (38%)", value: "4.559,32 Kz" },
+  { label: "10 clientes, cada mês seguinte no nível Base (15%)", value: "17.997,33 Kz" },
+] as const;
