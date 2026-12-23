@@ -30,15 +30,15 @@ graph LR
     D -->|250 Clientes| E[Elite: 38% Recorrente]
 ```
 
-### 📈 Tabela de Progressão Revista
+### 📈 Tabela de Progressão
 
-| Nível | Ícone | Clientes Ativos | Comissão Recorrente | Bónus Adicional | Total Efetivo | Racional |
-| :--- | :---: | :--- | :---: | :---: | :---: | :--- |
-| **Base (None)** | ⚪ | < 15 clientes | 15% | 0% | **15%** | Alinhado com entrada de mercado |
-| **Prata (Silver)** | 🥈 | 15 a 39 clientes | 18% | +2% | **20%** | Ligeira subida (evita esgotar margem cedo) |
-| **Ouro (Gold)** | 🥇 | 40 a 99 clientes | 22% | +5% | **27%** | Salto real face à Prata |
-| **Platina (Platinum)** | 💎 | 100 a 249 clientes | 26% | +7% | **33%** | Novo nível estratégico |
-| **Elite (Elite)** | 👑 | 250+ clientes | 28% | +10% | **38%** | Só os parceiros verdadeiramente estratégicos |
+| Nível | Ícone | Clientes Ativos | Comissão Recorrente | Bónus Adicional | Total Efetivo |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| **Base (None)** | ⚪ | < 15 clientes | 15% | 0% | **15%** |
+| **Prata (Silver)** | 🥈 | 15 a 39 clientes | 18% | +2% | **20%** |
+| **Ouro (Gold)** | 🥇 | 40 a 99 clientes | 22% | +5% | **27%** |
+| **Platina (Platinum)** | 💎 | 100 a 249 clientes | 26% | +7% | **33%** |
+| **Elite (Elite)** | 👑 | 250+ clientes | 28% | +10% | **38%** |
 
 > [!NOTE]
 > Os clientes ativos são contabilizados de forma única por identificador de cliente (NIF). A progressão de nível é recalculada automaticamente a cada novo pagamento validado.
@@ -54,7 +54,7 @@ Podes recomendar três planos principais aos teus clientes:
 
 1. **Plano BASE (5.445,22 Kz/mês):** Ideal para pequenas empresas e profissionais singulares.
 2. **Plano SMART (11.998,22 Kz/mês):** Plano completo com funcionalidades avançadas.
-3. **Plano PRO (14.899,22 Kz/mês):** Plano corporativo de alto desempenho. 
+3. **Plano PRO (19.998,22 Kz/mês):** Plano corporativo de alto desempenho. 
    * *Apenas parceiros com Certificação Comercial ativa podem comercializar este plano.*
 
 ---
