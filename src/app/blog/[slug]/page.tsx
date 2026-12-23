@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getPostBySlug, getPosts } from "@/data/blog";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -13,6 +14,25 @@ export async function generateStaticParams() {
 }
 
 type Params = Promise<{ slug: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      url: `/blog/${post.slug}`,
+      images: [post.coverImage],
+    },
+  };
+}
 
 export default async function BlogPostPage({ params }: { params: Params }) {
   const resolvedParams = await params;

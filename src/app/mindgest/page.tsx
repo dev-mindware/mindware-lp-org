@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_AO",
-    url: "https://mindware.ao/mindgest",
+    url: "https://www.mindware.ao/mindgest",
     siteName: "Mindware",
     title: "Facturação Offline e Online em Angola, Certificado AGT | Mindgest",
     description:
@@ -83,11 +83,11 @@ export default function MindgestPage() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://mindware.ao/mindgest/#software",
+        "@id": "https://www.mindware.ao/mindgest/#software",
         name: "Mindgest",
         operatingSystem: "Web, Windows, macOS, iOS, Android",
         applicationCategory: "BusinessApplication",
-        url: "https://mindware.ao/mindgest",
+        url: "https://www.mindware.ao/mindgest",
         description:
           "Software de facturação e gestão comercial certificado pela Administração Geral Tributária (AGT) em Angola. Emissão de facturas, notas de crédito, recibos, SAFT-AO e controlo de stock.",
         offers: {
@@ -116,16 +116,16 @@ export default function MindgestPage() {
         publisher: {
           "@type": "Organization",
           name: "Mindware",
-          url: "https://mindware.ao",
+          url: "https://www.mindware.ao",
         },
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://mindware.ao/mindgest/#pos-offline",
+        "@id": "https://www.mindware.ao/mindgest/#pos-offline",
         name: "Mindgest POS Offline",
         operatingSystem: "Windows",
         applicationCategory: "BusinessApplication",
-        url: "https://mindware.ao/mindgest#pos-offline",
+        url: "https://www.mindware.ao/mindgest#pos-offline",
         downloadUrl: POS_DOWNLOAD_URL,
         description:
           "Aplicação de ponto de venda e facturação para Windows que funciona sem internet. Emite documentos em A4 e talão, guarda os dados no computador e sincroniza com a conta Mindgest quando a ligação volta.",
@@ -136,16 +136,16 @@ export default function MindgestPage() {
           "Sincronização automática com a conta Mindgest",
           "Vários caixas em rede local",
         ],
-        isPartOf: { "@id": "https://mindware.ao/mindgest/#software" },
+        isPartOf: { "@id": "https://www.mindware.ao/mindgest/#software" },
         publisher: {
           "@type": "Organization",
           name: "Mindware",
-          url: "https://mindware.ao",
+          url: "https://www.mindware.ao",
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://mindware.ao/mindgest/#faq",
+        "@id": "https://www.mindware.ao/mindgest/#faq",
         mainEntity: FAQS.map((faq) => ({
           "@type": "Question",
           name: faq.question,

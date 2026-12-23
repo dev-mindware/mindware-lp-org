@@ -26,7 +26,7 @@ const satoshi = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mindware.ao"),
+  metadataBase: new URL("https://www.mindware.ao"),
   title: {
     default: "Mindware | Empresa de Tecnologia em Angola",
     template: "%s | Mindware",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "desenvolvimento de sistemas sob medida",
     "consultoria em tecnologia Angola",
   ],
-  authors: [{ name: "Mindware", url: "https://mindware.ao" }],
+  authors: [{ name: "Mindware", url: "https://www.mindware.ao" }],
   creator: "Mindware",
   publisher: "Mindware",
   icons: {
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_AO",
-    url: "https://mindware.ao",
+    url: "https://www.mindware.ao",
     siteName: "Mindware",
     title: "Mindware | Empresa de Tecnologia em Angola",
     description:
@@ -101,12 +101,12 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://mindware.ao/#organization",
+        "@id": "https://www.mindware.ao/#organization",
         name: "Mindware",
-        url: "https://mindware.ao",
+        url: "https://www.mindware.ao",
         logo: {
           "@type": "ImageObject",
-          url: "https://mindware.ao/icon.png",
+          url: "https://www.mindware.ao/icon.png",
           width: 512,
           height: 512,
         },
@@ -128,11 +128,11 @@ export default function RootLayout({
       },
       {
         "@type": "WebSite",
-        "@id": "https://mindware.ao/#website",
-        url: "https://mindware.ao",
+        "@id": "https://www.mindware.ao/#website",
+        url: "https://www.mindware.ao",
         name: "Mindware",
         publisher: {
-          "@id": "https://mindware.ao/#organization",
+          "@id": "https://www.mindware.ao/#organization",
         },
         inLanguage: "pt-AO",
       },

@@ -46,6 +46,7 @@ export const mockCategories: Category[] = [
   { id: "frontend", name: "Front-end", slug: "front-end" },
   { id: "backend", name: "Back-end", slug: "back-end" },
   { id: "soft-skills", name: "Soft Skills", slug: "soft-skills" },
+  { id: "gestao-escolar", name: "Gestão Escolar", slug: "gestao-escolar" },
 ];
 
 export const mockPosts: Post[] = [
@@ -142,6 +143,38 @@ export const mockPosts: Post[] = [
     featured: false,
     author: mockAuthors[0],
     category: mockCategories[3],
+  },
+  {
+    id: "7",
+    title: "Como escolher software de gestão escolar em Angola",
+    slug: "como-escolher-software-gestao-escolar-angola",
+    excerpt:
+      "Guia para directores de escolas, colégios e centros de formação: o que exigir, que perguntas fazer e quanto custa.",
+    content: `<p>Matrículas em papel, notas em folhas de Excel, propinas num caderno: quando cada área da escola guarda a sua própria informação, fechar o trimestre ou saber quem tem pagamentos em atraso demora dias. Um software de gestão escolar junta tudo num só sistema. Este guia ajuda a direcção a escolher um.</p>
+<h2>1. Comece pelos seus problemas</h2>
+<p>Antes de ver demonstrações, escreva os três problemas que mais tempo ou dinheiro custam à instituição. Por exemplo:</p>
+<ul><li>propinas em atraso que ninguém sabe somar;</li><li>pautas trimestrais feitas à mão;</li><li>filas na secretaria para pedir declarações;</li><li>encarregados que só sabem das faltas no fim do período.</li></ul>
+<p>Peça a cada fornecedor que mostre como resolve exactamente esses três.</p>
+<h2>2. O que o sistema deve cobrir</h2>
+<ul><li><strong>Secretaria:</strong> candidaturas, matrículas, processo do aluno, declarações e certificados.</li><li><strong>Pedagogia:</strong> turmas, horários, notas, pautas trimestrais, assiduidade e boletins.</li><li><strong>Finanças:</strong> propinas, multas, recibos, comprovativos e dívidas por antiguidade.</li><li><strong>Famílias:</strong> um portal onde o aluno e o encarregado consultam notas e pagamentos.</li><li><strong>Direcção:</strong> um painel com os números da escola e relatórios para exportar.</li></ul>
+<h2>3. Perguntas a fazer antes de assinar</h2>
+<ul><li>Funciona no navegador ou é preciso instalar em cada computador?</li><li>Que acontece quando a internet falha?</li><li>Consigo importar os alunos que já tenho em Excel?</li><li>Cada pessoa vê apenas o que lhe compete? Fica registado quem alterou uma nota?</li><li>Produz os mapas que o MED pede à minha instituição? Mostre-me um.</li><li>Como são emitidos os documentos de pagamento e que certificação da AGT têm?</li><li>Quem dá formação e apoio, e em quanto tempo responde?</li><li>Se deixar o serviço, como recupero os meus dados?</li></ul>
+<h2>4. Calcule o custo de um ano</h2>
+<p>Compare o valor anual e não só a mensalidade. Some os limites de alunos e utilizadores, os extras, a formação, a migração dos dados e o equipamento.</p>
+<h2>5. Mude por fases</h2>
+<p>Não precisa de mudar tudo de uma vez. A meio do ano lectivo pode começar pela cobrança e migrar a parte académica antes do ano seguinte. Escolha uma pessoa responsável, importe os dados, confirme-os numa turma e só depois alargue.</p>
+<h2>Como o MindSchool responde</h2>
+<p>O <a href="/mindschool">MindSchool</a> é o software de gestão escolar da Mindware. Funciona no navegador e reúne matrículas, notas e pautas trimestrais, propinas, secretaria, portal dos encarregados e importação a partir de Excel.</p>
+<p>Preços mensais dos planos:</p>
+<ul><li><strong>Centro de Formação:</strong> 12.000 Kz (até 300 formandos);</li><li><strong>Essencial:</strong> 20.000 Kz (até 300 alunos);</li><li><strong>Profissional:</strong> 49.900 Kz (até 1.500 alunos, com alerta de risco de abandono escolar);</li><li><strong>Enterprise:</strong> 99.900 Kz (alunos ilimitados e várias escolas).</li></ul>
+<p>No pagamento anual paga 10 meses e usa 12. Confirme os limites e o que cada plano inclui na <a href="/mindschool#planos">página de planos</a>.</p>
+<p><strong><a href="/mindschool#demonstracao">Peça uma demonstração</a></strong> e leve os seus três problemas.</p>`,
+    coverImage: "/mindschool/dashboard.png",
+    createdAt: "2026-12-23T09:00:00Z",
+    readingTime: "4 min de leitura",
+    featured: true,
+    author: mockAuthors[0],
+    category: mockCategories[4],
   },
 ];
 

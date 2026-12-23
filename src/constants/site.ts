@@ -1,4 +1,4 @@
-export const SITE_URL = "https://mindware.ao";
+export const SITE_URL = "https://www.mindware.ao";
 
 /** Número principal da Mindware. Alterar aqui propaga a toda a aplicação. */
 export const PHONE_NATIONAL = "943100922";

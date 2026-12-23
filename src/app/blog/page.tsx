@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Blog de Tecnologia & Inovação | Mindware Angola",
     description: "Artigos, pensamentos e tutoriais da equipa Mindware sobre Engenharia de Software, IA e Design em Angola.",
-    url: "https://mindware.ao/blog",
+    url: "https://www.mindware.ao/blog",
     images: [
       {
         url: "/og-image.png",

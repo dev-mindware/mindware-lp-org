@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Guia Completo de Facturação em Angola | Mindware",
         description: "Referência completa sobre conformidade fiscal, processos AGT e implementação de software certificado em Angola.",
-        url: "https://mindware.ao/fyi",
+        url: "https://www.mindware.ao/fyi",
         images: [
             {
                 url: "/og-image.png",

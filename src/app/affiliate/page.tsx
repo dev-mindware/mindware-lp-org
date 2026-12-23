@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Programa de Afiliados em Angola | Mindgest Partners",
     description:
       "Ganhe até 38% de comissões recorrentes todos os meses ao indicar o software de facturação certificado Mindgest. Portal com carteira digital e levantamentos rápidos.",
-    url: "https://mindware.ao/affiliate",
+    url: "https://www.mindware.ao/affiliate",
     images: [
       {
         url: "/affiliate-login.png",
@@ -66,8 +66,8 @@ export default function AffiliatePage() {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://mindware.ao/affiliate/#webpage",
-        url: "https://mindware.ao/affiliate",
+        "@id": "https://www.mindware.ao/affiliate/#webpage",
+        url: "https://www.mindware.ao/affiliate",
         name: "Programa de Afiliados Mindgest",
         description:
           "Programa de parceiros e afiliados da Mindware para o software de facturação Mindgest em Angola. Comissões até 38% recorrentes.",
@@ -78,20 +78,20 @@ export default function AffiliatePage() {
               "@type": "ListItem",
               position: 1,
               name: "Início",
-              item: "https://mindware.ao",
+              item: "https://www.mindware.ao",
             },
             {
               "@type": "ListItem",
               position: 2,
               name: "Programa de Afiliados",
-              item: "https://mindware.ao/affiliate",
+              item: "https://www.mindware.ao/affiliate",
             },
           ],
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://mindware.ao/affiliate/#faq",
+        "@id": "https://www.mindware.ao/affiliate/#faq",
         mainEntity: AFFILIATE_FAQS.map((faq) => ({
           "@type": "Question",
           name: faq.question,
