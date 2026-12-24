@@ -87,9 +87,16 @@ const nextConfig: NextConfig = {
       },
       // O MindSchool passou a chamar-se Kanda — mantém válidos os links antigos
       // da página e das imagens partilhadas nas redes sociais.
+      // A página tem regra própria: com `:path*` vazio o destino seria `/kanda/`,
+      // que obriga o Google a um segundo salto até `/kanda`.
       {
-        source: "/mindschool/:path*",
-        destination: "/kanda/:path*",
+        source: "/mindschool",
+        destination: "/kanda",
+        permanent: true,
+      },
+      {
+        source: "/mindschool/:path+",
+        destination: "/kanda/:path+",
         permanent: true,
       },
     ];
