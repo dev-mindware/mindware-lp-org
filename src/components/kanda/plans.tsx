@@ -5,7 +5,7 @@ import { ArrowRight, Check, Info, MessageCircle, Minus, Sparkles } from "lucide-
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { WHATSAPP_URL } from "@/constants/site";
-import { DEMO_HASH } from "@/data/mindschool/site";
+import { DEMO_HASH } from "@/data/kanda/site";
 import {
   ADDONS,
   ANNUAL_BILLED_MONTHS,
@@ -14,10 +14,11 @@ import {
   TRIAL_DAYS,
   formatKz,
   type Plan,
-} from "@/data/mindschool/plans";
+} from "@/data/kanda/plans";
 import { Glass } from "./devices";
-import { DESKTOP, EASE, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
-import s from "./mindschool.module.css";
+import { DESKTOP, EASE, MOBILE, buildOnEnter, glassBuild, gsap, useScene } from "./motion";
+import { SectionHead } from "./section-head";
+import s from "./kanda.module.css";
 
 type Period = "mensal" | "anual";
 
@@ -221,18 +222,18 @@ function PlanDialog({ plan, period, onClose }: { plan: Plan | null; period: Peri
   );
 }
 
-/** Secção de planos: cartões construídos com o scroll e detalhe completo em modal. */
+/** Secção de planos: cartões construídos ao entrar no ecrã e detalhe completo em modal. */
 export function Plans() {
   const root = useRef<HTMLElement>(null);
   const [period, setPeriod] = useState<Period>("mensal");
   const [open, setOpen] = useState<Plan | null>(null);
 
   const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
-    const build = (offset: number) =>
+    const build = (step: number) =>
       gsap.utils
         .toArray<HTMLElement>("[data-plan]", el)
-        .forEach((card, i) => scrubBuild(card, glassBuild(card), `top ${92 - (i % 3) * offset}%`, `top ${58 - (i % 3) * offset}%`));
-    mm.add(DESKTOP, () => build(5));
+        .forEach((card, i) => buildOnEnter(card, glassBuild(card), { delay: (i % 3) * step }));
+    mm.add(DESKTOP, () => build(0.12));
     mm.add(MOBILE, () => build(0));
   }, []);
   useScene(root, setup);
@@ -245,7 +246,7 @@ export function Plans() {
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <SectionHead className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Planos</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
               Um plano para cada instituição.
@@ -253,7 +254,7 @@ export function Plans() {
             <p className="mt-4 text-white/60">
               Comece pelo Essencial com {TRIAL_DAYS} dias grátis e suba de plano quando a instituição crescer. Os dados vêm consigo.
             </p>
-          </div>
+          </SectionHead>
           <PeriodToggle period={period} onChange={setPeriod} />
         </div>
 

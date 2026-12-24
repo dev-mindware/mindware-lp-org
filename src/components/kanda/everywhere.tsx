@@ -2,9 +2,10 @@
 
 import { useCallback, useRef } from "react";
 import { Globe, MonitorSmartphone, Smartphone } from "lucide-react";
-import { SHOTS } from "@/data/mindschool/site";
+import { SHOTS } from "@/data/kanda/site";
 import { Laptop, Phone, ScreenImage, Tablet } from "./devices";
 import { DESKTOP, EASE, MOBILE, gsap, useScene } from "./motion";
+import { SectionHead } from "./section-head";
 
 const POINTS = [
   { icon: Globe, text: "Funciona no navegador, sem instalar nada" },
@@ -46,7 +47,7 @@ export function Everywhere() {
         className="absolute inset-x-0 top-1/3 h-2/3 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(153,86,246,0.2),transparent_70%)]"
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <SectionHead className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Em qualquer ecrã</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
             No gabinete, na sala de aula e em casa.
@@ -59,7 +60,7 @@ export function Everywhere() {
               </li>
             ))}
           </ul>
-        </div>
+        </SectionHead>
 
         <div data-devices className="relative mx-auto mt-16 max-w-5xl [perspective:1800px] lg:mt-20">
           <div data-dev data-dev-laptop className="relative z-10 mx-auto w-full will-change-transform lg:w-[78%]">

@@ -1,5 +1,5 @@
 /**
- * Planos do MindSchool para a página pública. Espelha o catálogo da API
+ * Planos do Kanda para a página pública. Espelha o catálogo da API
  * (`mindschool-api/src/modules/subscriptions/catalog.ts`: `DEFAULT_PLANS`,
  * `DEFAULT_ADDONS`, `BILLING_PERIODS`) e os textos do frontend
  * (`plan-benefits.ts`). Ao mudar o catálogo, actualizar também aqui.

@@ -1,6 +1,5 @@
 export * from "./hero";
-export * from "./problem";
-export * from "./solution";
+export * from "./story";
 export * from "./showcase";
 export * from "./ecosystem";
 export * from "./features";

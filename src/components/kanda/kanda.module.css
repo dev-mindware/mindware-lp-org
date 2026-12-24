@@ -1,4 +1,4 @@
-/* Animações de entrada (CSS) da página MindSchool. As animações ligadas ao
+/* Animações de entrada (CSS) da página Kanda. As animações ligadas ao
    scroll vivem em GSAP; estas correm uma vez ao carregar. */
 
 .logoIn {
@@ -17,14 +17,14 @@
 }
 
 .laptopIn {
-  animation: laptop-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 450ms;
+  animation: laptop-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 300ms;
   transform-origin: 50% 100%;
 }
 
 .screenOn {
   animation: screen-on 1.2s ease-out both;
-  animation-delay: 1300ms;
+  animation-delay: 750ms;
 }
 
 .particle {
@@ -36,13 +36,9 @@
   animation-delay: var(--d, 0ms);
 }
 
-.flow {
-  stroke-dasharray: 4 14;
-  animation: flow 1.6s linear infinite;
-}
-
-.pulse {
-  animation: pulse 3.2s ease-in-out infinite;
+.drift {
+  animation: drift var(--t, 6s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0ms);
 }
 
 @keyframes logo-in {
@@ -115,21 +111,12 @@
   }
 }
 
-@keyframes flow {
+@keyframes drift {
+  from {
+    transform: translate3d(-5px, -8px, 0) rotate(-1.2deg);
+  }
   to {
-    stroke-dashoffset: -36;
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
+    transform: translate3d(5px, 8px, 0) rotate(1.2deg);
   }
 }
 
@@ -140,8 +127,7 @@
   .laptopIn,
   .screenOn,
   .particle,
-  .flow,
-  .pulse {
+  .drift {
     animation: none;
   }
 }

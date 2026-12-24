@@ -163,13 +163,13 @@ export const mockPosts: Post[] = [
 <p>Compare o valor anual e não só a mensalidade. Some os limites de alunos e utilizadores, os extras, a formação, a migração dos dados e o equipamento.</p>
 <h2>5. Mude por fases</h2>
 <p>Não precisa de mudar tudo de uma vez. A meio do ano lectivo pode começar pela cobrança e migrar a parte académica antes do ano seguinte. Escolha uma pessoa responsável, importe os dados, confirme-os numa turma e só depois alargue.</p>
-<h2>Como o MindSchool responde</h2>
-<p>O <a href="/mindschool">MindSchool</a> é o software de gestão escolar da Mindware. Funciona no navegador e reúne matrículas, notas e pautas trimestrais, propinas, secretaria, portal dos encarregados e importação a partir de Excel.</p>
+<h2>Como o Kanda responde</h2>
+<p>O <a href="/kanda">Kanda</a> é o software de gestão escolar da Mindware. Funciona no navegador e reúne matrículas, notas e pautas trimestrais, propinas, secretaria, portal dos encarregados e importação a partir de Excel.</p>
 <p>Preços mensais dos planos:</p>
 <ul><li><strong>Centro de Formação:</strong> 12.000 Kz (até 300 formandos);</li><li><strong>Essencial:</strong> 20.000 Kz (até 300 alunos);</li><li><strong>Profissional:</strong> 49.900 Kz (até 1.500 alunos, com alerta de risco de abandono escolar);</li><li><strong>Enterprise:</strong> 99.900 Kz (alunos ilimitados e várias escolas).</li></ul>
-<p>No pagamento anual paga 10 meses e usa 12. Confirme os limites e o que cada plano inclui na <a href="/mindschool#planos">página de planos</a>.</p>
-<p><strong><a href="/mindschool#demonstracao">Peça uma demonstração</a></strong> e leve os seus três problemas.</p>`,
-    coverImage: "/mindschool/dashboard.png",
+<p>No pagamento anual paga 10 meses e usa 12. Confirme os limites e o que cada plano inclui na <a href="/kanda#planos">página de planos</a>.</p>
+<p><strong><a href="/kanda#demonstracao">Peça uma demonstração</a></strong> e leve os seus três problemas.</p>`,
+    coverImage: "/kanda/dashboard.png",
     createdAt: "2026-12-23T09:00:00Z",
     readingTime: "4 min de leitura",
     featured: true,

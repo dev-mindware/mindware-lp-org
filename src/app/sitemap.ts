@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${BASE_URL}/mindschool`,
+      url: `${BASE_URL}/kanda`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,

@@ -7,7 +7,7 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { name: "Início", href: "/#home" },
   { name: "Mindgest", href: "/mindgest" },
-  { name: "MindSchool", href: "/mindschool" },
+  { name: "Kanda", href: "/kanda" },
   { name: "Serviços", href: "/service" },
   { name: "Afiliados", href: "/affiliate" },
   { name: "Sobre", href: "/#about" },

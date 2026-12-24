@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type PointerEvent, type ReactNode } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { WHATSAPP_URL } from "@/constants/site";
-import { DEMO_HASH } from "@/data/mindschool/site";
-import { Glass, MindSchoolMark } from "./devices";
+import { DEMO_HASH } from "@/data/kanda/site";
+import { Glass, KandaMarkParts } from "./devices";
+import { ANY_SIZE, buildOnEnter, glassBuild, gsap, logoBuild, useScene } from "./motion";
+import { SectionHead } from "./section-head";
 
 const INSTITUTION_TYPES = [
   "Colégio / escola privada",
@@ -68,6 +70,18 @@ export function FinalCta() {
 
   useEffect(() => setMountedAt(Date.now()), []);
 
+  // fecho da história: o logótipo volta a montar-se e o formulário constrói-se
+  const root = useRef<HTMLElement>(null);
+  const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
+    mm.add(ANY_SIZE, () => {
+      const mark = el.querySelector("[data-final-mark]") as HTMLElement;
+      const card = el.querySelector("[data-final-form]") as HTMLElement;
+      buildOnEnter(mark, logoBuild(mark));
+      buildOnEnter(card, glassBuild(card));
+    });
+  }, []);
+  useScene(root, setup);
+
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
     if (status === "error") {
@@ -89,7 +103,7 @@ export function FinalCta() {
       `Tipo de instituição: ${form.institutionType}`,
       `Número de alunos: ${form.students}`,
       `Interesse principal: ${form.interest}`,
-      "Origem: página MindSchool (mindware.ao/mindschool)",
+      "Origem: página Kanda (mindware.ao/kanda)",
       form.note.trim() ? `Observações: ${form.note.trim()}` : "",
     ]
       .filter(Boolean)
@@ -103,7 +117,7 @@ export function FinalCta() {
           email: form.email,
           phone: form.phone,
           company: form.company,
-          serviceType: "MindSchool — Pedido de demonstração",
+          serviceType: "Kanda — Pedido de demonstração",
           message,
           website_hp: form.website_hp,
           _t: mountedAt,
@@ -124,19 +138,22 @@ export function FinalCta() {
   };
 
   return (
-    <section id={DEMO_HASH} className="relative scroll-mt-20 overflow-hidden bg-[#0d0d0d] py-24 text-white lg:py-32">
+    <section id={DEMO_HASH} ref={root} className="relative scroll-mt-20 overflow-hidden bg-[#0d0d0d] py-24 text-white lg:py-32">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(153,86,246,0.3),transparent_70%)]"
       />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <div className="lg:sticky lg:top-28">
-          <MindSchoolMark className="size-14 drop-shadow-[0_0_30px_rgba(153,86,246,0.8)]" />
+          <div data-final-mark>
+            <KandaMarkParts className="size-14 drop-shadow-[0_0_30px_rgba(153,86,246,0.8)]" />
+          </div>
+          <SectionHead>
           <h2 className="mt-6 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
             A sua instituição está pronta para evoluir?
           </h2>
           <p className="mt-5 max-w-md text-lg text-white/65">
-            Conheça uma nova forma de gerir a sua instituição com o MindSchool. Mostramos o
+            Conheça uma nova forma de gerir a sua instituição com o Kanda. Mostramos o
             sistema com os casos reais da sua instituição.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -162,10 +179,12 @@ export function FinalCta() {
             </Magnetic>
           </div>
           <p className="mt-10 text-sm text-white/40">
-            MindSchool é um produto <span className="font-semibold text-white/70">Mindware</span>.
+            Kanda é um produto <span className="font-semibold text-white/70">Mindware</span>.
           </p>
+          </SectionHead>
         </div>
 
+        <div data-final-form>
         <Glass className="p-6 sm:p-8">
           {status === "success" ? (
             <div className="py-10 text-center">
@@ -268,6 +287,7 @@ export function FinalCta() {
             </form>
           )}
         </Glass>
+        </div>
       </div>
     </section>
   );

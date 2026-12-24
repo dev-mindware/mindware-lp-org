@@ -11,9 +11,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass } from "./devices";
-import { DESKTOP, EASE, MOBILE, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { DESKTOP, EASE, MOBILE, buildOnEnter, glassBuild, gsap, useScene } from "./motion";
+import { SectionHead } from "./section-head";
 
-/** Mecanismos que existem no MindSchool hoje (sem certificações que não temos). */
+/** Mecanismos que existem no Kanda hoje (sem certificações que não temos). */
 const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Building, title: "Dados isolados por instituição", text: "Cada instituição só acede aos seus registos, garantido na própria base de dados." },
   { icon: UserCog, title: "Permissões por papel", text: "Direcção, secretaria, finanças, professores e famílias com acessos distintos." },
@@ -32,18 +33,16 @@ export function Security() {
     mm.add(DESKTOP, () => {
       // escudo e lista montam-se na mesma timeline: o escudo desenha-se e cada
       // bloco de dados que entra corresponde a um mecanismo a ser construído
-      const tl = gsap.timeline({
-        defaults: { ease: EASE.move },
-        scrollTrigger: { trigger: "[data-sec-grid]", start: "top 75%", end: "bottom 65%", scrub: 0.8 },
-      });
+      const tl = gsap.timeline({ defaults: { ease: EASE.move } });
       tl.fromTo("[data-shield-ring]", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.15, duration: 0.5 }, 0)
         .fromTo("[data-shield-path]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9 }, 0.1)
         .fromTo("[data-shield-fill]", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9)
-        .fromTo("[data-shield-block]", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1, stagger: 0.12, duration: 0.25 }, 1.0);
-      items().forEach((item, i) => tl.add(glassBuild(item), 0.3 + i * 0.2));
+        .fromTo("[data-shield-block]", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1, stagger: 0.06, duration: 0.25 }, 0.8);
+      items().forEach((item, i) => tl.add(glassBuild(item), 0.3 + i * 0.12));
+      buildOnEnter(el.querySelector("[data-sec-grid]") as HTMLElement, tl, { start: "top 65%" });
     });
     mm.add(MOBILE, () => {
-      items().forEach((item) => scrubBuild(item, glassBuild(item)));
+      items().forEach((item) => buildOnEnter(item, glassBuild(item)));
     });
   }, []);
   useScene(root, setup);
@@ -52,14 +51,16 @@ export function Security() {
     <section id="seguranca" ref={root} className="relative scroll-mt-20 overflow-hidden bg-[#0d0d0d] py-24 text-white lg:py-32">
       <div data-sec-grid className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
+          <SectionHead>
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Segurança</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
             Os dados da sua instituição, protegidos.
           </h2>
           <p className="mt-4 text-white/60">
             Notas, propinas e dados pessoais de menores exigem cuidado. A segurança faz
-            parte da forma como o MindSchool foi construído.
+            parte da forma como o Kanda foi construído.
           </p>
+          </SectionHead>
 
           <div data-shield className="relative mx-auto mt-10 aspect-square w-64 sm:w-72 lg:mx-0">
             <span data-shield-ring className="absolute inset-0 rounded-full border border-[#9956f6]/20" />

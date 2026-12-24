@@ -25,6 +25,8 @@ export { gsap, ScrollTrigger };
 export const DESKTOP = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 /** Versão leve (2.5D) para telemóvel e tablet. */
 export const MOBILE = "(max-width: 1023px) and (prefers-reduced-motion: no-preference)";
+/** Entradas simples, iguais em todos os ecrãs. */
+export const ANY_SIZE = "(prefers-reduced-motion: no-preference)";
 
 type MatchMedia = ReturnType<typeof gsap.matchMedia>;
 
@@ -50,7 +52,7 @@ export function useScene(
  * "Constrói" um painel `Glass`: a aresta luminosa desenha-se a partir do canto,
  * o vidro preenche-se de cima para baixo, o conteúdo entra por camadas e a
  * aresta apaga-se. Devolve uma timeline sem ScrollTrigger própria, para ser
- * encaixada (`tl.add`) numa cena com scrub ou ligada ao scroll com `scrubBuild`.
+ * encaixada (`tl.add`) numa cena com scrub ou tocada ao entrar no ecrã com `buildOnEnter`.
  * Os filhos marcados com `data-build` entram um a um; sem marcação entram os
  * filhos directos do conteúdo.
  */
@@ -93,14 +95,46 @@ export function glassBuild(card: Element) {
   return tl;
 }
 
-/** Liga uma timeline de construção ao scroll do próprio elemento (scrub). */
-export function scrubBuild(
+/**
+ * Toca uma timeline de construção uma vez, quando o elemento entra no ecrã. É
+ * por tempo e não por scroll: quem pára a meio vê sempre o conteúdo completo.
+ * `delay` serve para encadear elementos lado a lado.
+ */
+export function buildOnEnter(
   el: Element,
-  build: gsap.core.Timeline,
-  start = "top 90%",
-  end = "top 55%",
+  build: gsap.core.Animation,
+  { start = "top 85%", delay = 0 }: { start?: string; delay?: number } = {},
 ) {
-  return gsap.timeline({ scrollTrigger: { trigger: el, start, end, scrub: 0.6 } }).add(build);
+  return gsap.timeline({ scrollTrigger: { trigger: el, start, once: true } }).add(build, delay);
+}
+
+/**
+ * Monta o logótipo (`KandaMarkParts`) peça a peça: o arco roda até ao lugar, o
+ * corpo e a cabeça juntam-se e o capelo pousa por último.
+ */
+export function logoBuild(mark: Element) {
+  const part = (name: string) => mark.querySelector(`[data-logo-part="${name}"]`);
+  return gsap
+    .timeline({ defaults: { ease: EASE.enter } })
+    .fromTo(
+      part("arc"),
+      { opacity: 0, rotation: -150, scale: 0.7, svgOrigin: "487 575" },
+      { opacity: 1, rotation: 0, scale: 1, duration: 0.7 },
+      0,
+    )
+    .fromTo(part("body"), { opacity: 0, x: 150, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.5 }, 0.25)
+    .fromTo(
+      part("head"),
+      { opacity: 0, scale: 0, svgOrigin: "788 500" },
+      { opacity: 1, scale: 1, duration: 0.35 },
+      0.45,
+    )
+    .fromTo(
+      part("cap"),
+      { opacity: 0, y: -260, rotation: -16, svgOrigin: "412 283" },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.5 },
+      0.55,
+    );
 }
 
 /** Deslocamento (px) que leva o centro de `el` ao centro de `target`. */

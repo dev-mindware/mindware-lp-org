@@ -2,9 +2,10 @@
 
 import { useCallback, useRef } from "react";
 import { Check } from "lucide-react";
-import { SHOWCASE } from "@/data/mindschool/site";
+import { SHOWCASE } from "@/data/kanda/site";
 import { Glass, Laptop, ScreenImage } from "./devices";
 import { DESKTOP, EASE, gsap, useScene } from "./motion";
+import { SectionHead } from "./section-head";
 
 /**
  * Cena 04 — Product Showcase. No desktop o portátil fica fixo e o ecrã muda
@@ -27,24 +28,30 @@ export function Showcase() {
       gsap.set(notes.slice(1), { autoAlpha: 0 });
       gsap.set("[data-sweep]", { xPercent: -130 });
 
+      // entrada: o portátil roda para a frente enquanto a cena sobe, para o
+      // primeiro capítulo já estar legível quando o palco fica fixo
+      gsap
+        .timeline({
+          defaults: { ease: "power2.out" },
+          scrollTrigger: { trigger: "[data-showcase-stage]", start: "top 90%", end: "top top", scrub: 0.6 },
+        })
+        .fromTo("[data-showcase-enter]", { rotateX: 30, rotateY: -18, z: -300, opacity: 0 }, { rotateX: 0, rotateY: 0, z: 0, opacity: 1, duration: 1 }, 0)
+        .fromTo("[data-showcase-side]", { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.5 }, 0.45);
+
       const tl = gsap.timeline({
         defaults: { ease: EASE.move },
         scrollTrigger: {
           trigger: "[data-showcase-stage]",
           start: "top top",
-          end: `+=${n * 100}%`,
+          end: `+=${n * 85}%`,
           scrub: 0.6,
           pin: true,
-          snap: { snapTo: "labels", duration: { min: 0.25, max: 0.7 }, delay: 0.05, ease: EASE.move },
+          // sem inércia: um gesto rápido avança um capítulo, não salta vários
+          snap: { snapTo: "labelsDirectional", inertia: false, duration: { min: 0.25, max: 0.7 }, delay: 0.05, ease: EASE.move },
         },
       });
 
-      // entrada: o portátil vem do fundo e roda para a frente
-      tl.from("[data-showcase-laptop]", { rotateX: 24, rotateY: -22, z: -260, autoAlpha: 0.3, duration: 0.7, ease: EASE.enter })
-        .from("[data-showcase-nav]", { autoAlpha: 0, x: 30, duration: 0.5 }, "<0.2")
-        .from(notes[0], { autoAlpha: 0, y: 24, filter: "blur(6px)", duration: 0.5 }, "<0.1")
-        .addLabel("c0")
-        .to(pans[0], { scale: 1.045, yPercent: -1.5, ease: "none", duration: HOLD }, "c0");
+      tl.addLabel("c0").to(pans[0], { scale: 1.045, yPercent: -1.5, ease: "none", duration: HOLD }, "c0");
 
       for (let i = 1; i < n; i++) {
         const at = `c${i - 1}+=${HOLD}`;
@@ -81,24 +88,24 @@ export function Showcase() {
       // ao longo de toda a cena o portátil roda devagar para a frente
       tl.fromTo("[data-showcase-tilt]", { rotateY: -12 }, { rotateY: -3, ease: "none", duration: tl.duration() }, 0);
 
-      // saída: a câmara afasta-se
-      tl.to("[data-showcase-laptop]", { scale: 0.86, y: -50, autoAlpha: 0, duration: 0.5, ease: EASE.exit }, `c${n - 1}+=${HOLD}`)
-        .to(["[data-showcase-nav]", notes[n - 1]], { autoAlpha: 0, y: -20, duration: 0.35, ease: EASE.exit }, "<");
+      // o último capítulo sai com o scroll da página (sem fade, que deixava o
+      // palco vazio). Etiqueta no fim, senão o encaixe puxava de volta quem sai.
+      tl.addLabel("out");
     });
   }, []);
   useScene(root, setup);
 
   return (
     <section id="produto" ref={root} className="relative scroll-mt-20 bg-[#0d0d0d] text-white">
-      <div className="mx-auto max-w-6xl px-5 pt-24 sm:px-8 lg:pt-28">
+      <SectionHead className="mx-auto max-w-6xl px-5 pt-24 sm:px-8 lg:pt-28">
         <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">O produto, a funcionar</p>
         <h2 className="mt-4 max-w-3xl text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-          Não é uma maquete. É o MindSchool verdadeiro.
+          Não é uma maquete. É o Kanda verdadeiro.
         </h2>
         <p className="mt-4 max-w-2xl text-white/60">
           Ecrãs reais do sistema, com os dados fictícios da instituição de demonstração.
         </p>
-      </div>
+      </SectionHead>
 
       {/* desktop: portátil fixo, ecrã sincronizado com o scroll */}
       <div data-showcase-stage className="relative hidden h-[100svh] items-center overflow-hidden motion-safe:lg:flex">
@@ -108,6 +115,7 @@ export function Showcase() {
         />
         <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-[1.7fr_1fr] items-center gap-14 px-8">
           <div className="[perspective:1800px]">
+            <div data-showcase-enter className="[transform-style:preserve-3d]">
             <div data-showcase-tilt className="[transform-style:preserve-3d]">
               <div data-showcase-laptop className="will-change-transform">
                 <Laptop>
@@ -126,9 +134,10 @@ export function Showcase() {
                 </Laptop>
               </div>
             </div>
+            </div>
           </div>
 
-          <div>
+          <div data-showcase-side>
             <nav data-showcase-nav aria-label="Capítulos" className="relative mb-6 pl-5">
               <span className="absolute top-1 bottom-1 left-0 w-px bg-white/10" />
               <span data-rail-fill className="absolute top-1 bottom-1 left-0 w-px origin-top scale-y-0 bg-gradient-to-b from-[#c9a2ff] to-[#9956f6]" />

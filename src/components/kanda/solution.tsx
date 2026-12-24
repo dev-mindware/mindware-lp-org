@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Glass } from "./devices";
-import { DESKTOP, EASE, MOBILE, deltaToCenter, glassBuild, gsap, scrubBuild, useScene } from "./motion";
+import { EASE, MOBILE, buildOnEnter, deltaToCenter, glassBuild, gsap, useScene } from "./motion"
 
 const MODULES: { icon: LucideIcon; title: string; text: string; tags: string[] }[] = [
   {
@@ -52,66 +52,61 @@ const MODULES: { icon: LucideIcon; title: string; text: string; tags: string[] }
   },
 ];
 
-/** Cena 03 — The Solution: o logótipo abre-se nos módulos, que se alinham numa interface. */
+/**
+ * Cena 03 — The Solution (desktop, montada no palco de `Story`): o logótipo
+ * abre-se nos módulos, que se alinham numa interface.
+ */
+export function solutionScene(el: HTMLElement) {
+  const panels = gsap.utils.toArray<HTMLElement>("[data-module]", el);
+  const core = el.querySelector("[data-solution-core]") as HTMLElement;
+  // medido antes de qualquer transformação: é só a origem curta da entrada
+  const origins = panels.map((p) => deltaToCenter(p, core));
+
+  const tl = gsap.timeline({ defaults: { ease: EASE.move } });
+  tl.fromTo("[data-solution-glow]", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+    // o título escreve-se frase a frase
+    .fromTo(
+      "[data-solution-title] > *",
+      { opacity: 0, y: 40, rotateX: -45 },
+      { opacity: 1, y: 0, rotateX: 0, stagger: 0.12, duration: 0.45, ease: EASE.enter },
+      0.1,
+    );
+
+  // cada módulo desdobra-se a partir do centro, com um percurso curto (35%)
+  // para os painéis nunca se cruzarem, e constrói-se enquanto chega
+  panels.forEach((p, i) => {
+    const at = 0.4 + i * 0.12;
+    tl.fromTo(
+      p,
+      {
+        x: origins[i].x * 0.35,
+        y: origins[i].y * 0.35,
+        z: -180,
+        rotateX: 18,
+        opacity: 0.001,
+      },
+      { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1, duration: 0.7, ease: EASE.enter },
+      at,
+    ).add(glassBuild(p), at + 0.05);
+  });
+  return tl;
+}
+
 export function Solution() {
   const root = useRef<HTMLElement>(null);
 
   const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
-    mm.add(DESKTOP, () => {
-      const panels = gsap.utils.toArray<HTMLElement>("[data-module]", el);
-      const core = el.querySelector("[data-solution-core]") as HTMLElement;
-
-      const tl = gsap.timeline({
-        defaults: { ease: EASE.move },
-        scrollTrigger: {
-          trigger: "[data-solution-stage]",
-          start: "top top",
-          end: "+=190%",
-          scrub: 0.8,
-          pin: true,
-        },
-      });
-      // medido antes de qualquer transformação: é só a origem curta da entrada
-      const origins = panels.map((p) => deltaToCenter(p, core));
-
-      // o título escreve-se frase a frase
-      tl.fromTo(
-        "[data-solution-title] > *",
-        { opacity: 0, y: 40, rotateX: -45 },
-        { opacity: 1, y: 0, rotateX: 0, stagger: 0.18, duration: 0.45 },
-        0,
-      );
-
-      // cada módulo desdobra-se a partir do centro, com um percurso curto (35%)
-      // para os painéis nunca se cruzarem, e constrói-se enquanto chega
-      panels.forEach((p, i) => {
-        const at = 0.55 + i * 0.16;
-        tl.fromTo(
-          p,
-          {
-            x: origins[i].x * 0.35,
-            y: origins[i].y * 0.35,
-            z: -180,
-            rotateX: 18,
-            opacity: 0.001,
-          },
-          { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1, duration: 0.7, ease: EASE.enter },
-          at,
-        ).add(glassBuild(p), at + 0.05);
-      });
-      tl.to({}, { duration: 0.35 });
-    });
-
     mm.add(MOBILE, () => {
-      gsap.utils.toArray<HTMLElement>("[data-module]", el).forEach((p) => scrubBuild(p, glassBuild(p)));
+      gsap.utils.toArray<HTMLElement>("[data-module]", el).forEach((p) => buildOnEnter(p, glassBuild(p)));
     });
   }, []);
   useScene(root, setup);
 
   return (
-    <section ref={root} className="relative bg-[#0d0d0d] text-white">
+    <section ref={root} data-solution className="relative bg-[#0d0d0d] text-white">
       <div data-solution-stage className="relative overflow-hidden py-24 lg:flex lg:h-[100svh] lg:items-center lg:py-0">
         <div
+          data-solution-glow
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_60%,rgba(153,86,246,0.16),transparent_70%)]"
         />

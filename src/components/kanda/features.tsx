@@ -5,8 +5,9 @@ import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { SHOTS, type Shot } from "@/data/mindschool/site";
-import { DESKTOP, EASE, MOBILE, gsap, scrubBuild, useScene } from "./motion";
+import { SHOTS, type Shot } from "@/data/kanda/site";
+import { DESKTOP, EASE, MOBILE, buildOnEnter, gsap, useScene } from "./motion";
+import { SectionHead } from "./section-head";
 
 type Card = { area: string; title: string; text: string; shot: Shot; className: string };
 
@@ -87,7 +88,7 @@ export function Features() {
 
   const setup = useCallback((mm: ReturnType<typeof gsap.matchMedia>, el: HTMLElement) => {
     const reveal = (y: number) => {
-      // cada cartão constrói-se ao ritmo do scroll: a aresta desenha-se a partir
+      // cada cartão constrói-se ao entrar no ecrã: a aresta desenha-se a partir
       // do canto, a moldura preenche-se, a captura assenta e o texto entra.
       // Só se anima clip-path e opacidade (a inclinação do botão fica intacta).
       gsap.utils.toArray<HTMLElement>("[data-card]", el).forEach((card, i) => {
@@ -111,8 +112,7 @@ export function Features() {
             0.45,
           );
         // cartões lado a lado constroem-se em cascata
-        const offset = (i % 2) * 6;
-        scrubBuild(card, tl, `top ${92 - offset}%`, `top ${58 - offset}%`);
+        buildOnEnter(card, tl, { delay: (i % 2) * 0.12 });
       });
     };
     mm.add(DESKTOP, () => {
@@ -127,13 +127,13 @@ export function Features() {
   return (
     <section id="funcionalidades" ref={root} className="relative scroll-mt-20 bg-[#0d0d0d] py-24 text-white lg:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
+        <SectionHead className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.25em] text-[#b57bff] uppercase">Funcionalidades</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
             Veja de perto o que a sua equipa vai usar.
           </h2>
           <p className="mt-4 text-white/60">Clique numa área para ampliar o ecrã.</p>
-        </div>
+        </SectionHead>
 
         <div data-bento className="mt-12 grid gap-4 [perspective:1400px] sm:grid-cols-2 lg:auto-rows-[minmax(0,1fr)] lg:grid-cols-4">
           {CARDS.map((c) => (

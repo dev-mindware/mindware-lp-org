@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // 90 só para capturas de ecrã com texto pequeno (mockups da página MindSchool)
+    // 90 só para capturas de ecrã com texto pequeno (mockups da página Kanda)
     qualities: [75, 90],
     minimumCacheTTL: 31536000,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -83,6 +83,13 @@ const nextConfig: NextConfig = {
       {
         source: "/cookie-policy",
         destination: "/privacy-policy#cookies",
+        permanent: true,
+      },
+      // O MindSchool passou a chamar-se Kanda — mantém válidos os links antigos
+      // da página e das imagens partilhadas nas redes sociais.
+      {
+        source: "/mindschool/:path*",
+        destination: "/kanda/:path*",
         permanent: true,
       },
     ];

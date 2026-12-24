@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { Shot } from "@/data/mindschool/site";
+import type { Shot } from "@/data/kanda/site";
 
 /** Imagem de ecrã que preenche a moldura, alinhada ao topo. */
 export function ScreenImage({
@@ -198,12 +198,23 @@ export function Glass({
   );
 }
 
-/** Marca MindSchool (versão para fundo escuro). */
-export function MindSchoolMark({ className }: { className?: string }) {
+/** A mesma marca com as peças separadas, para `logoBuild` as montar uma a uma. */
+export function KandaMarkParts({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 974 974" role="img" aria-label="Kanda" className={cn("overflow-visible", className)}>
+      {["arc", "body", "cap", "head"].map((part) => (
+        <use key={part} data-logo-part={part} href={`/kanda/logo.svg#kanda-${part}`} />
+      ))}
+    </svg>
+  );
+}
+
+/** Marca Kanda (versão para fundo escuro). */
+export function KandaMark({ className }: { className?: string }) {
   return (
     <Image
-      src="/mindschool/logo.svg"
-      alt="MindSchool"
+      src="/kanda/logo.svg"
+      alt="Kanda"
       width={974}
       height={974}
       className={className}

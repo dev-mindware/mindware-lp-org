@@ -21,7 +21,7 @@ export const footerSections: FooterSection[] = [
       { name: "Mindgest", href: "/mindgest" },
       { name: "Funcionalidades", href: "/mindgest#funcionalidades" },
       { name: "Planos", href: "/mindgest#planos" },
-      { name: "MindSchool", href: "/mindschool" },
+      { name: "Kanda", href: "/kanda" },
       { name: "Criar conta", href: REGISTER_URL },
       { name: "Entrar", href: APP_URL },
     ],

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ProductHeader, Footer } from "@/components/layout";
 import { WHATSAPP_URL } from "@/constants/site";
-import { DEMO_HASH, LOGIN_URL, MINDSCHOOL_NAV } from "@/data/mindschool/site";
-import { SCHOOL_PLANS } from "@/data/mindschool/plans";
+import { DEMO_HASH, LOGIN_URL, KANDA_NAV } from "@/data/kanda/site";
+import { SCHOOL_PLANS } from "@/data/kanda/plans";
 import {
   Ecosystem,
   Everywhere,
@@ -11,14 +11,13 @@ import {
   Hero,
   InlineCta,
   Plans,
-  Problem,
   Security,
   Showcase,
-  Solution,
+  Story,
   Transformation,
-} from "@/components/mindschool";
+} from "@/components/kanda";
 
-const TITLE = "MindSchool | Software de Gestão para Instituições de Ensino em Angola";
+const TITLE = "Kanda | Software de Gestão para Instituições de Ensino em Angola";
 const DESCRIPTION =
   "Software de gestão para escolas, colégios, institutos e centros de formação em Angola: propinas, matrículas, notas e pautas, secretaria, portal dos encarregados e prevenção do abandono escolar, num único sistema.";
 
@@ -35,35 +34,35 @@ export const metadata: Metadata = {
     "software para colégios Angola",
     "software de gestão de instituições de ensino",
     "gestão de institutos e centros de formação Angola",
-    "MindSchool",
+    "Kanda",
     "Mindware",
   ],
-  alternates: { canonical: "/mindschool" },
+  alternates: { canonical: "/kanda" },
   openGraph: {
     type: "website",
     locale: "pt_AO",
-    url: "https://www.mindware.ao/mindschool",
+    url: "https://www.mindware.ao/kanda",
     siteName: "Mindware",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/mindschool/financas.png", width: 4320, height: 2700, alt: "MindSchool — propinas e finanças da instituição" }],
+    images: [{ url: "/kanda/financas.png", width: 4320, height: 2700, alt: "Kanda — propinas e finanças da instituição" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/mindschool/financas.png"],
+    images: ["/kanda/financas.png"],
   },
 };
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "@id": "https://www.mindware.ao/mindschool/#software",
-  name: "MindSchool",
+  "@id": "https://www.mindware.ao/kanda/#software",
+  name: "Kanda",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
-  url: "https://www.mindware.ao/mindschool",
+  url: "https://www.mindware.ao/kanda",
   description: DESCRIPTION,
   offers: {
     "@type": "AggregateOffer",
@@ -83,21 +82,20 @@ const schema = {
   publisher: { "@type": "Organization", name: "Mindware", url: "https://www.mindware.ao" },
 };
 
-export default function MindSchoolPage() {
+export default function KandaPage() {
   return (
     <div className="dark bg-[#0d0d0d] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ProductHeader
-        product="MindSchool"
-        basePath="/mindschool"
-        items={MINDSCHOOL_NAV}
+        product="Kanda"
+        basePath="/kanda"
+        items={KANDA_NAV}
         secondary={{ label: "Entrar", href: LOGIN_URL }}
         cta={{ label: "Pedir demonstração", href: `#${DEMO_HASH}` }}
       />
       <main>
         <Hero />
-        <Problem />
-        <Solution />
+        <Story />
         <Showcase />
         <InlineCta text="Quer ver estes ecrãs com os dados da sua instituição?" label="Experimentar demonstração" href={`#${DEMO_HASH}`} />
         <Ecosystem />

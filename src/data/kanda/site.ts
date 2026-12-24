@@ -1,11 +1,11 @@
-export const APP_URL = "https://mindschool.mindware.ao";
+export const APP_URL = "https://kanda.mindware.ao";
 export const LOGIN_URL = APP_URL;
 
 /** Âncora do formulário de pedido de demonstração (Cena 10). */
 export const DEMO_HASH = "demonstracao";
 
-/** Secções navegáveis do header contextual do MindSchool. */
-export const MINDSCHOOL_NAV = [
+/** Secções navegáveis do header contextual do Kanda. */
+export const KANDA_NAV = [
   { name: "Produto", hash: "produto" },
   { name: "Ecossistema", hash: "ecossistema" },
   { name: "Funcionalidades", hash: "funcionalidades" },
@@ -21,40 +21,40 @@ export type Shot = {
 };
 
 const desktop = (file: string, alt: string, scale: 2 | 3 = 2): Shot => ({
-  src: `/mindschool/${file}`,
+  src: `/kanda/${file}`,
   width: 1440 * scale,
   height: 900 * scale,
   alt,
 });
 
-/** Capturas reais do MindSchool (instituição de demonstração, dados fictícios). */
+/** Capturas reais do Kanda (instituição de demonstração, dados fictícios). */
 export const SHOTS = {
   // os ecrãs do portátil (hero e showcase) são capturados a 3x para aguentar o zoom da câmara
-  dashboard: desktop("dashboard.png", "Painel de direcção do MindSchool com alunos, propinas e alertas", 3),
-  alunos: desktop("alunos.png", "Lista de alunos do MindSchool com processo, turma e encarregado", 3),
-  pautas: desktop("pautas.png", "Pautas trimestrais e homologação no MindSchool", 3),
+  dashboard: desktop("dashboard.png", "Painel de direcção do Kanda com alunos, propinas e alertas", 3),
+  alunos: desktop("alunos.png", "Lista de alunos do Kanda com processo, turma e encarregado", 3),
+  pautas: desktop("pautas.png", "Pautas trimestrais e homologação no Kanda", 3),
   financas: desktop("financas.png", "Propinas e taxas escolares: facturado, cobrado e em atraso", 3),
-  calendario: desktop("calendario.png", "Calendário escolar do MindSchool"),
-  relatorios: desktop("relatorios.png", "Relatório financeiro do MindSchool com exportação em PDF"),
+  calendario: desktop("calendario.png", "Calendário escolar do Kanda"),
+  relatorios: desktop("relatorios.png", "Relatório financeiro do Kanda com exportação em PDF"),
   risco: desktop("risco.png", "Prevenção de abandono escolar com semáforo de risco"),
   importacao: desktop("importacao.png", "Importação em massa de alunos e turmas a partir de Excel"),
   movelInicio: {
-    src: "/mindschool/movel-inicio.png",
+    src: "/kanda/movel-inicio.png",
     width: 780,
     height: 1688,
     alt: "Área do encarregado no telemóvel: propinas por pagar e comprovativos",
   },
   movelAproveitamento: {
-    src: "/mindschool/movel-aproveitamento.png",
+    src: "/kanda/movel-aproveitamento.png",
     width: 780,
     height: 1688,
     alt: "Aproveitamento do aluno no telemóvel: médias e assiduidade",
   },
   tablet: {
-    src: "/mindschool/tablet-financas.png",
+    src: "/kanda/tablet-financas.png",
     width: 1668,
     height: 2224,
-    alt: "Propinas e finanças do MindSchool num tablet",
+    alt: "Propinas e finanças do Kanda num tablet",
   },
 } satisfies Record<string, Shot>;
 
