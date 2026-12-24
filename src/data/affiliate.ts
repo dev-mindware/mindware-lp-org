@@ -32,13 +32,13 @@ export const COMMISSION_RULES = {
     label: "Primeiro pagamento",
     rate: "20%",
     detail:
-      "Do valor pago pelo cliente no primeiro mês ou na primeira anuidade — em todos os planos (BASE, SMART e PRO).",
+      "Do valor pago pelo cliente no primeiro mês ou na primeira anuidade — em todos os planos (o PRO exige Certificação Comercial).",
   },
   recurring: {
     label: "Pagamentos recorrentes",
     rate: "15% → 38%",
     detail:
-      "Nas mensalidades seguintes. Começa em 15% e sobe automaticamente até 38% conforme o seu nível de parceiro.",
+      "Nas renovações seguintes, mensais ou anuais. Começa em 15% e sobe automaticamente até 38% conforme o seu nível de parceiro.",
   },
 } as const;
 
@@ -71,8 +71,8 @@ export const PARTNER_TIERS: PartnerTier[] = [
     icon: "◈",
     clients: "15 – 39 clientes",
     clientsMin: 15,
-    recurring: "18%",
-    bonus: "+2%",
+    recurring: "15%",
+    bonus: "+5%",
     total: "20%",
   },
   {
@@ -81,8 +81,8 @@ export const PARTNER_TIERS: PartnerTier[] = [
     icon: "★",
     clients: "40 – 99 clientes",
     clientsMin: 40,
-    recurring: "22%",
-    bonus: "+5%",
+    recurring: "15%",
+    bonus: "+12%",
     total: "27%",
     highlighted: true,
   },
@@ -92,8 +92,8 @@ export const PARTNER_TIERS: PartnerTier[] = [
     icon: "◇",
     clients: "100 – 249 clientes",
     clientsMin: 100,
-    recurring: "26%",
-    bonus: "+7%",
+    recurring: "15%",
+    bonus: "+18%",
     total: "33%",
   },
   {
@@ -102,8 +102,8 @@ export const PARTNER_TIERS: PartnerTier[] = [
     icon: "♛",
     clients: "250+ clientes",
     clientsMin: 250,
-    recurring: "28%",
-    bonus: "+10%",
+    recurring: "15%",
+    bonus: "+23%",
     total: "38%",
   },
 ];
@@ -141,19 +141,19 @@ export const WALLET_BALANCES = [
     label: "Saldo Pendente",
     example: "Kz 25.000,00",
     description:
-      "Comissões em período de garantia. Validação automática de 15 dias após o pagamento do cliente.",
+      "Comissões de serviços que ainda aguardam aprovação da equipa Mindware.",
   },
   {
     id: "available",
     label: "Saldo Disponível",
     example: "Kz 45.000,00",
     description:
-      "Fundos prontos para levantamento. Transita automaticamente do pendente após a maturação.",
+      "Fundos prontos para levantamento. As comissões das subscrições Mindgest entram aqui assim que o pagamento do cliente é confirmado.",
   },
   {
     id: "lifetime",
     label: "Total Ganho",
-    example: "Kz 70.000,00",
+    example: "Kz 45.000,00",
     description:
       "Histórico acumulado de todas as comissões creditadas desde que se juntou ao programa.",
   },
@@ -169,7 +169,7 @@ export const WITHDRAWAL_STEPS = [
     step: "02",
     title: "Solicite o levantamento",
     description:
-      "Escolha o valor (mínimo 8.000 Kz). O montante fica retido durante o processamento.",
+      "Escolha o valor (mínimo 5.000 Kz). O montante fica retido durante o processamento.",
   },
   {
     step: "03",
@@ -181,7 +181,7 @@ export const WITHDRAWAL_STEPS = [
     step: "04",
     title: "Receba na sua conta",
     description:
-      "Geralmente 1–3 dias úteis. Se rejeitado (IBAN incorrecto, etc.), o valor regressa ao Saldo Disponível com justificação.",
+      "Em 24h a 48h úteis. Se rejeitado (IBAN incorrecto, etc.), o valor regressa ao Saldo Disponível com justificação.",
   },
 ] as const;
 
@@ -211,7 +211,7 @@ export const AFFILIATE_FAQS = [
   {
     question: "Quanto tempo demora um levantamento?",
     answer:
-      "Após submeter o pedido, a equipa financeira processa a transferência e associa o comprovativo ao painel. O tempo depende da disponibilidade bancária — geralmente 1 a 3 dias úteis.",
+      "Após submeter o pedido, a equipa financeira processa a transferência e associa o comprovativo ao painel. O prazo é de 24h a 48h úteis.",
   },
   {
     question: "Como são contabilizados os clientes activos?",
@@ -221,7 +221,7 @@ export const AFFILIATE_FAQS = [
   {
     question: "Qual é o valor mínimo de levantamento?",
     answer:
-      "8.000 Kz. Não é possível submeter um pedido abaixo deste valor. Certifique-se também de que o Banco e IBAN estão correctos nas definições de perfil.",
+      "5.000 Kz. Não é possível submeter um pedido abaixo deste valor. Certifique-se também de que o Banco e IBAN estão correctos nas definições de perfil.",
   },
 ] as const;
 
@@ -270,7 +270,7 @@ export const GETTING_STARTED = [
     step: "01",
     title: "Crie a sua conta",
     description:
-      "Registe-se no portal com nome, e-mail, telefone, banco e IBAN.",
+      "Registe-se no portal com nome, e-mail e palavra-passe (o telefone é opcional). Recebe um e-mail com os próximos passos e a conta fica pendente até a equipa a aprovar.",
   },
   {
     step: "02",
@@ -282,7 +282,7 @@ export const GETTING_STARTED = [
     step: "03",
     title: "Receba comissões",
     description:
-      "Ficam pendentes 15 dias e depois pode levantar, a partir de 8.000 Kz.",
+      "Ficam disponíveis assim que o pagamento do cliente é confirmado. Pode levantar a partir de 5.000 Kz.",
   },
 ] as const;
 
@@ -291,5 +291,5 @@ export const EARNINGS_EXAMPLES = [
   { label: "1 cliente, primeiro pagamento (20%)", value: "2.399,64 Kz" },
   { label: "1 cliente, cada mês seguinte no nível Base (15%)", value: "1.799,73 Kz" },
   { label: "1 cliente, cada mês seguinte no nível Elite (38%)", value: "4.559,32 Kz" },
-  { label: "10 clientes, cada mês seguinte no nível Base (15%)", value: "17.997,33 Kz" },
+  { label: "10 clientes, cada mês seguinte no nível Base (15%)", value: "17.997,30 Kz" },
 ] as const;

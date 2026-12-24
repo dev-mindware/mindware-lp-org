@@ -14,7 +14,7 @@ O nosso programa oferece incentivos financeiros atrativos e **comissões recorre
 Para **todos os planos de subscrição** (BASE, SMART e PRO), o comissionamento segue as seguintes regras de base:
 
 * **Primeiro Pagamento (Mensal ou Anual):** **20%** do valor pago pelo cliente no primeiro mês (ou na primeira anuidade).
-* **Pagamentos Recorrentes (Mensalidades seguintes):** Começa em **15%** e pode subir até **38%** conforme o teu nível de parceiro (ver Tabela de Progressão abaixo).
+* **Pagamentos Recorrentes (renovações mensais ou anuais):** Começa em **15%** e pode subir até **38%** conforme o teu nível de parceiro (ver Tabela de Progressão abaixo).
 
 ---
 
@@ -35,10 +35,10 @@ graph LR
 | Nível | Ícone | Clientes Ativos | Comissão Recorrente | Bónus Adicional | Total Efetivo |
 | :--- | :---: | :--- | :---: | :---: | :---: |
 | **Base (None)** | ⚪ | < 15 clientes | 15% | 0% | **15%** |
-| **Prata (Silver)** | 🥈 | 15 a 39 clientes | 18% | +2% | **20%** |
-| **Ouro (Gold)** | 🥇 | 40 a 99 clientes | 22% | +5% | **27%** |
-| **Platina (Platinum)** | 💎 | 100 a 249 clientes | 26% | +7% | **33%** |
-| **Elite (Elite)** | 👑 | 250+ clientes | 28% | +10% | **38%** |
+| **Prata (Silver)** | 🥈 | 15 a 39 clientes | 15% | +5% | **20%** |
+| **Ouro (Gold)** | 🥇 | 40 a 99 clientes | 15% | +12% | **27%** |
+| **Platina (Platinum)** | 💎 | 100 a 249 clientes | 15% | +18% | **33%** |
+| **Elite (Elite)** | 👑 | 250+ clientes | 15% | +23% | **38%** |
 
 > [!NOTE]
 > Os clientes ativos são contabilizados de forma única por identificador de cliente (NIF). A progressão de nível é recalculada automaticamente a cada novo pagamento validado.
@@ -67,19 +67,19 @@ A tua carteira no portal está organizada em três saldos principais para garant
   +-------------------------------------------------------+
   |                   A TUA CARTEIRA                      |
   +-------------------------------------------------------+
-  |  Saldo Pendente: Kz 25.000,00                         |  <-- Comissões em período de garantia
-  |  (Em validação automática de 15 dias)                 |
+  |  Saldo Pendente: Kz 25.000,00                         |  <-- Comissões de serviços por aprovar
+  |  (A aguardar aprovação da equipa)                     |
   +-------------------------------------------------------+
   |  Saldo Disponível: Kz 45.000,00                       |  <-- Fundos prontos para levantamento
   +-------------------------------------------------------+
-  |  Total Ganho: Kz 70.000,00 | Total Pago: Kz 0,00      |  <-- Histórico acumulado
+  |  Total Ganho: Kz 45.000,00 | Total Pago: Kz 0,00      |  <-- Histórico acumulado
   +-------------------------------------------------------+
 ```
 
-### ⏱️ Período de Validação e Maturação (15 dias)
-Sempre que o teu cliente referido efetua um pagamento, a comissão correspondente entra no teu **Saldo Pendente**.
-* O sistema aguarda **15 dias** (período de garantia e ativação da subscrição).
-* Após 15 dias, a comissão transita automaticamente do **Saldo Pendente** para o **Saldo Disponível**.
+### ⏱️ Quando a Comissão Fica Disponível
+Sempre que o teu cliente referido efetua um pagamento, a comissão correspondente entra no teu **Saldo Disponível** assim que o pagamento é confirmado, sem período de espera.
+* Se o pagamento for cancelado ou reembolsado, a comissão é retirada.
+* O **Saldo Pendente** mostra apenas comissões de serviços que ainda aguardam aprovação da equipa Mindware.
 
 ---
 
@@ -88,12 +88,12 @@ Sempre que o teu cliente referido efetua um pagamento, a comissão correspondent
 Quando tiveres fundos no **Saldo Disponível**, podes solicitar a transferência para a tua conta bancária.
 
 > [!IMPORTANT]
-> **Valor mínimo de levantamento: 8.000 Kz.** Não é possível submeter um pedido de levantamento abaixo deste valor.
+> **Valor mínimo de levantamento: 5.000 Kz.** Não é possível submeter um pedido de levantamento abaixo deste valor.
 
 ### 📋 Passo a Passo para Levantamento:
 1. Acede à secção **Carteira (Wallet)** no teu portal.
 2. Clica em **Solicitar Levantamento**.
-3. Escolhe o valor que pretendes levantar (mínimo 8.000 Kz). O valor será retido temporariamente do teu saldo disponível para processamento.
+3. Escolhe o valor que pretendes levantar (mínimo 5.000 Kz). O valor será retido temporariamente do teu saldo disponível para processamento.
 4. O administrador do sistema analisará o teu pedido:
    * **Aprovado:** O administrador realiza a transferência bancária e anexa o comprovativo da transação no teu painel. O valor transita para o histórico de *Total Levantado*.
    * **Rejeitado:** Se houver algum problema de dados ou IBAN incorreto, o pedido é cancelado e o dinheiro retorna imediatamente ao teu **Saldo Disponível** com uma justificação do administrador.
@@ -121,4 +121,4 @@ Sim. O número de clientes ativos é recalculado periodicamente. Se ficar abaixo
 Sim, qualquer subscrição ativa (mensal ou anual) atribuída ao teu perfil conta para o total de clientes ativos.
 
 **Quanto tempo demora um levantamento?**
-Após submeter o pedido, a equipa financeira processa a transferência e associa o comprovativo ao teu painel. O tempo depende da disponibilidade bancária, geralmente 1-3 dias úteis.
+Após submeter o pedido, a equipa financeira processa a transferência e associa o comprovativo ao teu painel. O prazo é de 24h a 48h úteis.
