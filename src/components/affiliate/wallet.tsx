@@ -66,12 +66,12 @@ export function AffiliateWallet() {
                 <Clock className="mt-0.5 size-5 shrink-0 text-primary" />
                 <div>
                   <p className="font-bold text-foreground">
-                    Período de maturação — 15 dias
+                    Comissão disponível de imediato
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    Quando o cliente paga, a comissão entra no Saldo Pendente.
-                    Após 15 dias de garantia e activação, move automaticamente
-                    para o Saldo Disponível.
+                    Assim que o pagamento da subscrição do cliente é confirmado,
+                    a comissão entra no Saldo Disponível. Se o pagamento for
+                    cancelado ou reembolsado, a comissão é retirada.
                   </p>
                 </div>
               </div>

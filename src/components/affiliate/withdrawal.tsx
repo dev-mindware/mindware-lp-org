@@ -31,7 +31,7 @@ export function AffiliateWithdrawal() {
               <span className="text-primary">para a sua conta</span>
             </>
           }
-          description="Valor mínimo de 8.000 Kz. Pedido analisado pela equipa — comprovativo anexado ao painel quando aprovado."
+          description="Valor mínimo de 5.000 Kz. Pedido analisado pela equipa — comprovativo anexado ao painel quando aprovado."
         />
 
         <div
