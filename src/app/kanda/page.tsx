@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     siteName: "Mindware",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/kanda/financas.png", width: 4320, height: 2700, alt: "Kanda — propinas e finanças da instituição" }],
+    images: [{ url: "/kanda/ecras/financas.png", width: 4320, height: 2700, alt: "Kanda — propinas e finanças da instituição" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/kanda/financas.png"],
+    images: ["/kanda/ecras/financas.png"],
   },
 };
 

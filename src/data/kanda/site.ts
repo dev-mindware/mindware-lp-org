@@ -21,7 +21,7 @@ export type Shot = {
 };
 
 const desktop = (file: string, alt: string, scale: 2 | 3 = 2): Shot => ({
-  src: `/kanda/${file}`,
+  src: `/kanda/ecras/${file}`,
   width: 1440 * scale,
   height: 900 * scale,
   alt,
@@ -39,19 +39,19 @@ export const SHOTS = {
   risco: desktop("risco.png", "Prevenção de abandono escolar com semáforo de risco"),
   importacao: desktop("importacao.png", "Importação em massa de alunos e turmas a partir de Excel"),
   movelInicio: {
-    src: "/kanda/movel-inicio.png",
+    src: "/kanda/ecras/movel-inicio.png",
     width: 780,
     height: 1688,
     alt: "Área do encarregado no telemóvel: propinas por pagar e comprovativos",
   },
   movelAproveitamento: {
-    src: "/kanda/movel-aproveitamento.png",
+    src: "/kanda/ecras/movel-aproveitamento.png",
     width: 780,
     height: 1688,
     alt: "Aproveitamento do aluno no telemóvel: médias e assiduidade",
   },
   tablet: {
-    src: "/kanda/tablet-financas.png",
+    src: "/kanda/ecras/tablet-financas.png",
     width: 1668,
     height: 2224,
     alt: "Propinas e finanças do Kanda num tablet",
