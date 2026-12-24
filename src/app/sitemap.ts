@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE_URL, WHATSAPP_URL } from "@/constants/site";
+import { KANDA_VIDEOS, videoFile, videoPoster, videoUrl } from "@/data/kanda/videos";
 
 const BASE_URL = SITE_URL;
 
@@ -36,6 +37,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    ...KANDA_VIDEOS.map((video) => ({
+      url: videoUrl(video.slug),
+      lastModified: video.uploadDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      videos: [
+        {
+          title: video.title,
+          description: video.description,
+          thumbnail_loc: `${BASE_URL}${videoPoster(video.slug)}`,
+          content_loc: `${BASE_URL}${videoFile(video.slug)}`,
+          duration: Math.round(video.duration),
+          publication_date: video.uploadDate,
+        },
+      ],
+    })),
     {
       url: `${BASE_URL}/service`,
       lastModified: now,

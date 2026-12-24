@@ -15,6 +15,7 @@ import {
   Showcase,
   Story,
   Transformation,
+  VideoLinks,
 } from "@/components/kanda";
 
 const TITLE = "Kanda | Software de Gestão para Instituições de Ensino em Angola";
@@ -104,6 +105,7 @@ export default function KandaPage() {
         <Features />
         <InlineCta text="Tem dúvidas sobre algum módulo?" label="Falar com a equipa" href={WHATSAPP_URL} />
         <Everywhere />
+        <VideoLinks title="Veja o Kanda em vídeo" />
         <Security />
         <Plans />
         <InlineCta text="Prefere uma apresentação para a direcção da instituição?" label="Solicitar apresentação" href={`#${DEMO_HASH}`} />

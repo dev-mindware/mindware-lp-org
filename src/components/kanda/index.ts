@@ -9,3 +9,5 @@ export * from "./transformation";
 export * from "./final-cta";
 export * from "./inline-cta";
 export * from "./plans";
+export * from "./video-links";
+export * from "./video-player";
