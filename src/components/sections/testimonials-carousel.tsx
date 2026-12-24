@@ -63,7 +63,7 @@ export default function TestimonialsCarousel({
     >
       <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
-          index="05"
+          index="06"
           label="Depoimentos"
           title={
             <>

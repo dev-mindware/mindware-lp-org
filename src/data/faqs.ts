@@ -1,5 +1,15 @@
 export const faqs = [
   {
+    question: "Que software próprio tem a Mindware?",
+    answer:
+      "Dois produtos: o Mindgest, para facturação certificada pela AGT, stock e vendas, e o Kanda, para a gestão de instituições de ensino. Além deles, desenvolvemos software à medida de cada cliente.",
+  },
+  {
+    question: "O Kanda serve para a minha instituição?",
+    answer:
+      "O Kanda foi feito para escolas, colégios, institutos e centros de formação em Angola. Reúne matrículas, notas e pautas, propinas, secretaria e a área do encarregado num único sistema. Na página do Kanda pode ver os planos e pedir uma demonstração.",
+  },
+  {
     question: "Como vocês estimam os custos do projeto?",
     answer:
       "Oferecemos modelos de preço fixo e por tempo e materiais. Após uma fase inicial de descoberta, fornecemos um detalhamento de marcos, alocação de recursos e cronogramas para garantir transparência e alinhamento com seu orçamento.",

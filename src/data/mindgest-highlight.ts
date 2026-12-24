@@ -1,5 +1,5 @@
 export const mindgestHighlight = {
-  label: "O nosso produto",
+  label: "Facturação e vendas",
   title: {
     line1: "O Mindgest põe o seu negócio",
     highlight: "a trabalhar por si",

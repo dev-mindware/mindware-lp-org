@@ -25,7 +25,7 @@ export function Services() {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
         <Reveal>
           <SectionHeading
-            index="03"
+            index="04"
             label="Serviços"
             align="center"
             title={

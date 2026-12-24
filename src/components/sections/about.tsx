@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { WHATSAPP_URL } from "@/constants/site";
+import { ScrollWords } from "./home-motion";
 
 export function About() {
   return (
@@ -13,7 +14,7 @@ export function About() {
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <Reveal>
           <SectionHeading
-            index="02"
+            index="03"
             label="Quem somos"
             title={
               <>
@@ -47,10 +48,10 @@ export function About() {
 
           <Reveal delay={120}>
             <div className="border-l-2 border-primary bg-card p-8">
-              <p className="text-xl leading-relaxed font-bold tracking-tight text-balance text-foreground">
-                A Mindware existe para transformar ideias em soluções digitais
-                sólidas e transformar negócios através da tecnologia.
-              </p>
+              <ScrollWords
+                className="text-xl leading-relaxed font-bold tracking-tight text-balance text-foreground"
+                text="A Mindware existe para transformar ideias em soluções digitais sólidas e transformar negócios através da tecnologia."
+              />
               <Link
                 href={WHATSAPP_URL}
                 target="_blank"

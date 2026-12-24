@@ -13,7 +13,7 @@ export function FAQ() {
         <Reveal>
           <SectionHeading
             align="center"
-            index="06"
+            index="07"
             label="Perguntas frequentes"
             title="Ainda com dúvidas?"
             description="Se a sua pergunta não estiver aqui, fale connosco — respondemos depressa."

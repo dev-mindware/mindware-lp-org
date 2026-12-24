@@ -1,0 +1,69 @@
+/* Entradas da página inicial. O que depende do scroll vive em GSAP. */
+
+.word {
+  display: inline-block;
+  animation: word-in 0.8s cubic-bezier(0.05, 0.7, 0.1, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Os dois produtos abrem como um livro. Em CSS para não piscarem antes de o
+   JavaScript arrancar, porque já estão à vista ao carregar. */
+.product {
+  --turn: 32deg;
+  --shift: 40px;
+  transform-origin: 100% 50%;
+  animation: product-in 1.2s cubic-bezier(0.05, 0.7, 0.1, 1) 0.5s both;
+}
+
+.product:last-child {
+  --turn: -32deg;
+  --shift: -40px;
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 767px) {
+  .product,
+  .product:last-child {
+    --turn: 0deg;
+    --shift: 0px;
+  }
+}
+
+/* Barra do separador activo: quando chega ao fim, a secção avança um ecrã. */
+.tour {
+  transform-origin: 0 50%;
+  animation: tour 4.5s linear both;
+}
+
+.paused .tour {
+  animation-play-state: paused;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+    filter: blur(6px);
+  }
+}
+
+@keyframes product-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translate(var(--shift), 60px) rotateY(var(--turn));
+  }
+}
+
+@keyframes tour {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .product,
+  .tour {
+    animation: none;
+  }
+}

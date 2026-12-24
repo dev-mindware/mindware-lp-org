@@ -111,7 +111,7 @@ export default function RootLayout({
           height: 512,
         },
         description:
-          "Empresa de tecnologia, software de facturação certificado pela AGT (Mindgest), desenvolvimento web e soluções digitais em Angola.",
+          "Empresa de tecnologia, software de facturação certificado pela AGT (Mindgest), software de gestão escolar (Kanda), desenvolvimento web e soluções digitais em Angola.",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Luanda",

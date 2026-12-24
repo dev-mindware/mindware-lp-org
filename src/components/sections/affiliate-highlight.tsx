@@ -28,7 +28,7 @@ export function AffiliateHighlight() {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
         <Reveal>
           <SectionHeading
-            index="04"
+            index="05"
             label="Programa de Afiliados"
             align="center"
             title={
@@ -43,13 +43,10 @@ export function AffiliateHighlight() {
           />
         </Reveal>
 
-        <Reveal delay={100}>
-          <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
-            {RULES.map((rule) => (
-              <div
-                key={rule.label}
-                className="border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_rgba(153,86,246,0.25)]"
-              >
+        <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
+          {RULES.map((rule, index) => (
+            <Reveal key={rule.label} delay={100 + index * 120} className="h-full">
+              <div className="h-full border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_rgba(153,86,246,0.25)]">
                 <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
                   {rule.label}
                 </p>
@@ -60,9 +57,9 @@ export function AffiliateHighlight() {
                   {rule.detail}
                 </p>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
 
         <Reveal delay={150}>
           <ul className="mt-10 flex flex-wrap items-center justify-center gap-3">

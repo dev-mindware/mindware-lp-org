@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { mindgestHighlight } from "@/data/mindgest-highlight";
 import { REGISTER_URL } from "@/data/mindgest/site";
+import { ScrollFrame } from "./home-motion";
 
 export function MindgestHighlight() {
   return (
@@ -77,8 +78,8 @@ export function MindgestHighlight() {
           </div>
         </Reveal>
 
-        <Reveal delay={200}>
-          <div className="relative mt-16 overflow-hidden border border-border bg-card shadow-[0_50px_100px_-40px_rgba(0,0,0,0.45)]">
+        <ScrollFrame className="mt-16">
+          <div className="relative overflow-hidden border border-border bg-card shadow-[0_50px_100px_-40px_rgba(0,0,0,0.45)]">
             <div className="flex h-12 items-center gap-2.5 border-b border-border bg-muted/60 px-5">
               <span className="size-3.5 bg-red-500/60" />
               <span className="size-3.5 bg-yellow-500/60" />
@@ -102,7 +103,7 @@ export function MindgestHighlight() {
               </video>
             </div>
           </div>
-        </Reveal>
+        </ScrollFrame>
       </div>
     </section>
   );

@@ -1,5 +1,18 @@
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Zap } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
+import { HeroProducts } from "./hero-products";
+import s from "./home.module.css";
+
+const TITLE = [
+  { word: "Transformamos" },
+  { word: "ideias" },
+  { word: "em" },
+  { word: "realidade", highlight: true },
+  { word: "digital", highlight: true },
+];
 
 const TRUST_MARKERS = ["Processo ágil", "Código escalável", "Suporte contínuo"];
 
@@ -28,8 +41,8 @@ export function Hero() {
       />
 
       {/* O header é `fixed h-20`: o `pt` tem de somar essa altura mais o
-          espaço de respiro, por isso arranca nos 160px e sobe até 224px. */}
-      <div className="relative mx-auto max-w-6xl px-6 pt-40 pb-28 sm:px-10 sm:pt-52 sm:pb-36 lg:pt-56 lg:pb-44">
+          espaço de respiro. Fica curto para os produtos espreitarem na dobra. */}
+      <div className="relative mx-auto max-w-6xl px-6 pt-36 pb-24 sm:px-10 sm:pt-40 sm:pb-32">
         <div className="mx-auto max-w-3xl text-center">
           <div
             className="animate-fade-up inline-flex items-center gap-2 border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary"
@@ -39,28 +52,31 @@ export function Hero() {
             Parceiro de inovação digital em Angola
           </div>
 
-          <h1
-            className="animate-fade-up mt-8 text-4xl leading-[1.05] font-black tracking-tight text-balance text-foreground sm:mt-10 sm:text-5xl lg:text-6xl"
-            style={{ animationDelay: "100ms" }}
-          >
-            Transformamos ideias em{" "}
-            <em className="text-primary not-italic sm:italic">
-              realidade digital
-            </em>
+          <h1 className="mt-7 text-4xl leading-[1.05] font-black tracking-tight text-balance text-foreground sm:mt-8 sm:text-5xl lg:text-6xl">
+            {TITLE.map(({ word, highlight }, i) => (
+              <Fragment key={word}>
+                <span
+                  className={cn(s.word, highlight && "text-primary sm:italic")}
+                  style={{ "--d": `${100 + i * 70}ms` } as CSSProperties}
+                >
+                  {word}
+                </span>{" "}
+              </Fragment>
+            ))}
           </h1>
 
           <p
-            className="animate-fade-up mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:mt-8 sm:text-xl"
-            style={{ animationDelay: "200ms" }}
+            className="animate-fade-up mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            style={{ animationDelay: "350ms" }}
           >
-            Somos uma empresa angolana de design e desenvolvimento de software.
-            Do primeiro esboço à implementação, construímos a tecnologia que
-            impulsiona o seu crescimento.
+            Somos a empresa angolana por trás do Mindgest, para facturar e
+            gerir negócios, e do Kanda, para gerir escolas. E também
+            construímos software à sua medida.
           </p>
 
           <div
-            className="animate-fade-up mt-10 flex flex-col items-center justify-center gap-3 sm:mt-12 sm:flex-row sm:gap-4"
-            style={{ animationDelay: "300ms" }}
+            className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+            style={{ animationDelay: "450ms" }}
           >
             <Link
               href="/mindgest"
@@ -70,17 +86,20 @@ export function Hero() {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/service"
+              href="/kanda"
               className="inline-flex items-center gap-2 border border-border px-7 py-3.5 text-base font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              Os nossos serviços
+              Conhecer o Kanda
             </Link>
           </div>
+        </div>
 
-          <ul
-            className="animate-fade-up mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-medium text-muted-foreground sm:mt-14"
-            style={{ animationDelay: "400ms" }}
-          >
+        <div className="mt-14 sm:mt-16">
+          <HeroProducts />
+        </div>
+
+        <Reveal>
+          <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-medium text-muted-foreground">
             {TRUST_MARKERS.map((marker) => (
               <li key={marker} className="flex items-center gap-2">
                 <CheckCircle className="size-5 text-primary" />
@@ -88,7 +107,7 @@ export function Hero() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
