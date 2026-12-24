@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
@@ -168,6 +169,19 @@ export default function RootLayout({
             <ScrollToTop />
           </SmoothScrollProvider>
         </ThemeProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5CJH9HWL"
+          strategy="afterInteractive"
+        />
+        {/* `gtm.start` é o que dispara os accionadores "All Pages" do GTM */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
