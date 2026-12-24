@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
-import { Analytics } from "@vercel/analytics/next";
+import { CookieConsent } from "@/components/consent/cookie-consent";
 import { socialProfiles } from "./sitemap";
 import { PHONE_JSON_LD } from "@/constants/site";
 
@@ -165,23 +164,10 @@ export default function RootLayout({
         >
           <SmoothScrollProvider>
             <main className="grow">{children}</main>
-            <Analytics />
             <ScrollToTop />
           </SmoothScrollProvider>
         </ThemeProvider>
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5CJH9HWL"
-          strategy="afterInteractive"
-        />
-        {/* `gtm.start` é o que dispara os accionadores "All Pages" do GTM */}
-        <Script id="gtm-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
+        <CookieConsent />
       </body>
     </html>
   );

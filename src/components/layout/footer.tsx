@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FooterBrandAnimation } from "./footer-brand-animation";
+import { ManageCookiesButton } from "@/components/consent/manage-cookies-button";
 import { footerSections, socialLinks } from "@/constants/footer-links";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/constants/site";
 
@@ -91,6 +92,7 @@ export function Footer() {
 
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-center items-center gap-4 text-sm relative z-20">
           <p>© {currentYear} Mindware. Todos os direitos reservados.</p>
+          <ManageCookiesButton />
         </div>
       </div>
       <div className="pointer-events-none relative z-0 mt-10 flex w-full justify-center overflow-hidden select-none">
