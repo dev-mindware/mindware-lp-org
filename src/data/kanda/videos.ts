@@ -29,15 +29,15 @@ const UPLOAD_DATE = "2026-12-24T20:00:00+01:00";
 export const KANDA_VIDEOS: KandaVideo[] = [
   {
     slug: "o-que-e-o-kanda",
-    title: "O que é o Kanda (antigo MindSchool)",
+    title: "O que é o Kanda",
     description:
-      "Conheça o Kanda, o sistema de gestão escolar da Mindware para Angola, antes chamado MindSchool: matrículas, notas, propinas e portal do encarregado.",
+      "Conheça o Kanda, o sistema de gestão escolar da Mindware para Angola: matrículas, notas, propinas e portal do encarregado.",
     duration: 67.5,
     uploadDate: UPLOAD_DATE,
     intro:
-      "O Kanda é o sistema de gestão escolar da Mindware para escolas, colégios, institutos e centros de formação em Angola. Até Dezembro de 2026 chamava-se MindSchool: mudou o nome, o sistema é o mesmo.",
+      "O Kanda é o sistema de gestão escolar da Mindware para escolas, colégios, institutos e centros de formação em Angola. Junta direcção, secretaria, professores, finanças e famílias no mesmo sistema.",
     chapters: [
-      { start: 0, title: "O MindSchool agora é Kanda", text: "O nome mudou e o sistema continua o mesmo." },
+      { start: 0, title: "Conheça o Kanda", text: "Um só sistema para toda a escola." },
       { start: 16, title: "Direcção", text: "Alunos, matrículas e propinas cobradas, mês a mês, num só painel." },
       { start: 27, title: "Secretaria", text: "Matrícula, turma e encarregado no mesmo registo do aluno." },
       { start: 34, title: "Professores", text: "As notas são lançadas no sistema e a média de cada turma aparece calculada." },

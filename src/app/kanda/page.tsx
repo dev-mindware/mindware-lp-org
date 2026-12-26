@@ -63,8 +63,6 @@ const schema = {
   "@type": "SoftwareApplication",
   "@id": "https://www.mindware.ao/kanda/#software",
   name: "Kanda",
-  // nome antigo, para os motores de busca ligarem as duas designações
-  alternateName: "MindSchool",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
   url: "https://www.mindware.ao/kanda",
