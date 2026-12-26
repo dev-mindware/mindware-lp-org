@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Info, MessageCircle, Minus, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -338,6 +339,15 @@ export function Plans() {
                       <PriceCounter value={shownMonthly(plan, period) ?? plan.monthly} />
                       <span className="ml-1 font-medium text-white/50">/mês</span>
                     </p>
+                  ) : null}
+                  {plan.page ? (
+                    <Link
+                      href={plan.page}
+                      className="mt-2 mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c9a2ff] hover:underline"
+                    >
+                      Ver a página deste plano
+                      <ArrowRight className="size-3.5" />
+                    </Link>
                   ) : null}
                 </div>
                 <button

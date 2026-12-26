@@ -28,6 +28,7 @@ export default function TestimonialsCarousel({
 
   const itemsPerPage = 3;
   const totalPages = Math.ceil(testimonials.length / itemsPerPage);
+  const hasPages = totalPages > 1;
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalPages);
@@ -38,18 +39,19 @@ export default function TestimonialsCarousel({
   }, [totalPages]);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || !hasPages) return;
 
     const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, nextSlide]);
+  }, [isAutoPlaying, hasPages, nextSlide]);
 
   const visibleTestimonials = testimonials.slice(
     currentIndex * itemsPerPage,
     (currentIndex + 1) * itemsPerPage,
   );
 
-  if (visibleTestimonials.length < itemsPerPage) {
+  // só completa a página quando há mais do que uma; senão repetia testemunhos
+  if (hasPages && visibleTestimonials.length < itemsPerPage) {
     visibleTestimonials.push(
       ...testimonials.slice(0, itemsPerPage - visibleTestimonials.length),
     );
@@ -72,7 +74,7 @@ export default function TestimonialsCarousel({
           }
           description="Veja o que os nossos clientes dizem sobre construir o futuro com a Mindware."
         />
-        <div className="flex shrink-0 gap-2">
+        <div className={hasPages ? "flex shrink-0 gap-2" : "hidden"}>
           <Button
             variant="outline"
             size="icon"
@@ -94,7 +96,7 @@ export default function TestimonialsCarousel({
         </div>
       </div>
 
-      <div className="relative min-h-100">
+      <div className={hasPages ? "relative min-h-100" : "relative"}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentIndex}
@@ -102,7 +104,7 @@ export default function TestimonialsCarousel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className={`grid grid-cols-1 gap-8 ${testimonials.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
           >
             {visibleTestimonials.map((testimonial, index) => (
               <Card
@@ -164,7 +166,7 @@ export default function TestimonialsCarousel({
         </AnimatePresence>
       </div>
 
-      <div className="flex justify-center mt-8 gap-2">
+      <div className={hasPages ? "flex justify-center mt-8 gap-2" : "hidden"}>
         {Array.from({ length: totalPages }).map((_, idx) => (
           <button
             key={idx}

@@ -22,6 +22,8 @@ export type Plan = {
   notIncluded?: string[];
   badge?: string;
   trial?: boolean;
+  /** Página própria do plano, quando existe. */
+  page?: string;
 };
 
 /** O anual paga 10 de 12 meses (2 meses grátis), como `BILLING_PERIODS` na API. */
@@ -102,6 +104,30 @@ export const SCHOOL_PLANS: Plan[] = [
   },
 ];
 
+/** Também é o plano da página própria `/kanda/centros-de-formacao`. */
+export const TRAINING_CENTER_PLAN = {
+  code: "centro_formacao",
+  name: "Centro de Formação",
+  monthly: 12000,
+  tagline: "Feito para cursos livres, idiomas e formação profissional.",
+  audience: "Centros de formação, escolas de idiomas e de informática, cursos de curta duração.",
+  limits: ["300 formandos", "10 utilizadores", "20 formadores", "20 turmas ou edições", "3 GB de armazenamento"],
+  features: [
+    {
+      group: "Incluído",
+      items: [
+        "Formandos, cursos, turmas/edições e inscrições",
+        "Formadores, módulos, horários simples e assiduidade",
+        "Avaliações simplificadas e conclusão directa da formação",
+        "Certificados de formação e declarações com QR Code",
+        "Mensalidades, comprovativos, pagamentos e facturação",
+        "Portal do formando e comunicados",
+      ],
+    },
+  ],
+  page: "/kanda/centros-de-formacao",
+} satisfies Plan;
+
 /**
  * Opções de entrada. O Cobrança fica sem preço (provisório no catálogo); o
  * Centro de Formação mostra o preço por decisão comercial.
@@ -128,27 +154,7 @@ export const OTHER_PLANS: Plan[] = [
     ],
     notIncluded: ["Gestão académica: notas, pautas, horários, professores e documentos"],
   },
-  {
-    code: "centro_formacao",
-    name: "Centro de Formação",
-    monthly: 12000,
-    tagline: "Feito para cursos livres, idiomas e formação profissional.",
-    audience: "Centros de formação, escolas de idiomas e de informática, cursos de curta duração.",
-    limits: ["300 formandos", "10 utilizadores", "20 formadores", "20 turmas ou edições", "3 GB de armazenamento"],
-    features: [
-      {
-        group: "Incluído",
-        items: [
-          "Formandos, cursos, turmas/edições e inscrições",
-          "Formadores, módulos, horários simples e assiduidade",
-          "Avaliações simplificadas e conclusão directa da formação",
-          "Certificados de formação e declarações com QR Code",
-          "Mensalidades, comprovativos, pagamentos e facturação",
-          "Portal do formando e comunicados",
-        ],
-      },
-    ],
-  },
+  TRAINING_CENTER_PLAN,
 ];
 
 export const ADDONS = [

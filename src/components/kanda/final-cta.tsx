@@ -7,37 +7,72 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { WHATSAPP_URL } from "@/constants/site";
 import { DEMO_HASH } from "@/data/kanda/site";
+import { TRAINING_WHATSAPP_URL } from "@/data/kanda/training-center";
 import { Glass, KandaMarkParts } from "./devices";
 import { ANY_SIZE, buildOnEnter, glassBuild, gsap, logoBuild, useScene } from "./motion";
 import { SectionHead } from "./section-head";
 
-const INSTITUTION_TYPES = [
-  "Colégio / escola privada",
-  "Escola pública",
-  "Instituto médio / técnico-profissional",
-  "Centro de formação",
-  "Grupo com várias instituições",
-];
-const STUDENT_RANGES = ["Até 300 alunos", "301 a 800 alunos", "801 a 1.500 alunos", "Mais de 1.500 alunos"];
-const INTERESTS = [
-  "Propinas e finanças",
-  "Notas e pautas",
-  "Secretaria e documentos",
-  "Portal dos encarregados",
-  "Tudo: gestão completa da instituição",
-];
+/** Textos e opções do pedido de demonstração, por público. */
+const AUDIENCES = {
+  school: {
+    title: "A sua instituição está pronta para evoluir?",
+    text: "Conheça uma nova forma de gerir a sua instituição com o Kanda. Mostramos o sistema com os casos reais da sua instituição.",
+    whatsapp: WHATSAPP_URL,
+    companyLabel: "Nome da instituição",
+    companyExample: "Ex.: Instituto Horizonte",
+    typeLabel: "Tipo de instituição",
+    types: [
+      "Colégio / escola privada",
+      "Escola pública",
+      "Instituto médio / técnico-profissional",
+      "Centro de formação",
+      "Grupo com várias instituições",
+    ],
+    sizeLabel: "Número de alunos",
+    sizes: ["Até 300 alunos", "301 a 800 alunos", "801 a 1.500 alunos", "Mais de 1.500 alunos"],
+    interests: [
+      "Propinas e finanças",
+      "Notas e pautas",
+      "Secretaria e documentos",
+      "Portal dos encarregados",
+      "Tudo: gestão completa da instituição",
+    ],
+    service: "Kanda — Pedido de demonstração",
+    origin: "página Kanda (mindware.ao/kanda)",
+  },
+  training: {
+    title: "Veja o Kanda com um curso do seu centro.",
+    text: "Diga-nos que cursos dá. Na demonstração mostramos o percurso completo, da inscrição ao certificado.",
+    whatsapp: TRAINING_WHATSAPP_URL,
+    companyLabel: "Nome do centro",
+    companyExample: "Ex.: Centro Horizonte",
+    typeLabel: "Tipo de centro",
+    types: ["Formação profissional", "Escola de idiomas", "Informática", "Cursos livres", "Outro"],
+    sizeLabel: "Número de formandos",
+    sizes: ["Até 100 formandos", "101 a 300 formandos", "301 a 500 formandos", "Mais de 500 formandos"],
+    interests: [
+      "Inscrições e turmas",
+      "Presenças e avaliações",
+      "Certificados com QR Code",
+      "Pagamentos",
+      "Tudo: gestão completa do centro",
+    ],
+    service: "Kanda — Demonstração para centro de formação",
+    origin: "página para centros (mindware.ao/kanda/centros-de-formacao)",
+  },
+};
 
-const EMPTY = {
+const emptyForm = ({ types, sizes, interests }: (typeof AUDIENCES)[keyof typeof AUDIENCES]) => ({
   company: "",
   name: "",
   phone: "",
   email: "",
-  institutionType: INSTITUTION_TYPES[0],
-  students: STUDENT_RANGES[0],
-  interest: INTERESTS[4],
+  institutionType: types[0],
+  students: sizes[0],
+  interest: interests[4],
   note: "",
   website_hp: "",
-};
+});
 
 const field =
   "border-white/10 bg-white/[0.04] text-white placeholder:text-white/30 focus-visible:border-[#9956f6] focus-visible:ring-[#9956f6]/25";
@@ -62,8 +97,9 @@ function Magnetic({ children }: { children: ReactNode }) {
 }
 
 /** Cena 10 — Final Conversion: pedido de demonstração, enviado pelo mesmo canal de leads do site. */
-export function FinalCta() {
-  const [form, setForm] = useState(EMPTY);
+export function FinalCta({ audience = "school" }: { audience?: keyof typeof AUDIENCES }) {
+  const copy = AUDIENCES[audience];
+  const [form, setForm] = useState(() => emptyForm(copy));
   const [mountedAt, setMountedAt] = useState(0);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -100,10 +136,10 @@ export function FinalCta() {
     setStatus("loading");
     setError(null);
     const message = [
-      `Tipo de instituição: ${form.institutionType}`,
-      `Número de alunos: ${form.students}`,
+      `${copy.typeLabel}: ${form.institutionType}`,
+      `${copy.sizeLabel}: ${form.students}`,
       `Interesse principal: ${form.interest}`,
-      "Origem: página Kanda (mindware.ao/kanda)",
+      `Origem: ${copy.origin}`,
       form.note.trim() ? `Observações: ${form.note.trim()}` : "",
     ]
       .filter(Boolean)
@@ -117,7 +153,7 @@ export function FinalCta() {
           email: form.email,
           phone: form.phone,
           company: form.company,
-          serviceType: "Kanda — Pedido de demonstração",
+          serviceType: copy.service,
           message,
           website_hp: form.website_hp,
           _t: mountedAt,
@@ -126,7 +162,7 @@ export function FinalCta() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Não foi possível enviar o pedido.");
       setStatus("success");
-      setForm(EMPTY);
+      setForm(emptyForm(copy));
     } catch (err) {
       setStatus("error");
       setError(
@@ -150,12 +186,9 @@ export function FinalCta() {
           </div>
           <SectionHead>
           <h2 className="mt-6 text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-            A sua instituição está pronta para evoluir?
+            {copy.title}
           </h2>
-          <p className="mt-5 max-w-md text-lg text-white/65">
-            Conheça uma nova forma de gerir a sua instituição com o Kanda. Mostramos o
-            sistema com os casos reais da sua instituição.
-          </p>
+          <p className="mt-5 max-w-md text-lg text-white/65">{copy.text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Magnetic>
               <a
@@ -168,7 +201,7 @@ export function FinalCta() {
             </Magnetic>
             <Magnetic>
               <a
-                href={WHATSAPP_URL}
+                href={copy.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 border border-white/15 px-7 py-3.5 font-semibold transition-colors hover:border-[#9956f6] hover:text-[#c9a2ff] sm:w-auto"
@@ -210,8 +243,8 @@ export function FinalCta() {
               <h3 className="text-xl font-black">Agendar demonstração</h3>
 
               <div className="space-y-2">
-                <label htmlFor="ms-company" className={label}>Nome da instituição</label>
-                <Input id="ms-company" name="company" required placeholder="Ex.: Instituto Horizonte" value={form.company} onChange={onChange} className={field} />
+                <label htmlFor="ms-company" className={label}>{copy.companyLabel}</label>
+                <Input id="ms-company" name="company" required placeholder={copy.companyExample} value={form.company} onChange={onChange} className={field} />
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -230,8 +263,8 @@ export function FinalCta() {
               <div className="grid gap-5 sm:grid-cols-2">
                 {(
                   [
-                    ["ms-type", "institutionType", "Tipo de instituição", INSTITUTION_TYPES],
-                    ["ms-students", "students", "Número de alunos", STUDENT_RANGES],
+                    ["ms-type", "institutionType", copy.typeLabel, copy.types],
+                    ["ms-students", "students", copy.sizeLabel, copy.sizes],
                   ] as const
                 ).map(([id, name, text, options]) => (
                   <div key={id} className="space-y-2">
@@ -253,7 +286,7 @@ export function FinalCta() {
               <div className="space-y-2">
                 <label htmlFor="ms-interest" className={label}>Interesse principal</label>
                 <select id="ms-interest" name="interest" value={form.interest} onChange={onChange} className={`h-9 w-full rounded-md border px-3 text-sm outline-none ${field}`}>
-                  {INTERESTS.map((o) => (
+                  {copy.interests.map((o) => (
                     <option key={o} className="bg-[#121212]">{o}</option>
                   ))}
                 </select>

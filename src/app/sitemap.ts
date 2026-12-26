@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE_URL, WHATSAPP_URL } from "@/constants/site";
+import { TRAINING_PATH } from "@/data/kanda/training-center";
 import { KANDA_VIDEOS, videoFile, videoPoster, videoUrl } from "@/data/kanda/videos";
 
 const BASE_URL = SITE_URL;
@@ -36,6 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,
+    },
+    {
+      url: `${BASE_URL}${TRAINING_PATH}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     ...KANDA_VIDEOS.map((video) => ({
       url: videoUrl(video.slug),
