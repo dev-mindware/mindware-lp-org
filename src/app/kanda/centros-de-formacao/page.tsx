@@ -9,7 +9,7 @@ import { TRAINING_FAQ, TRAINING_NAV, TRAINING_PATH } from "@/data/kanda/training
 const URL = `${SITE_URL}${TRAINING_PATH}`;
 const TITLE = "Software para Centros de Formação em Angola | Kanda";
 const DESCRIPTION =
-  "Inscrições, presenças, avaliações, pagamentos e certificados com QR Code num só sistema. Kanda para centros de formação, escolas de idiomas e de informática em Angola: 12.000 Kz por mês.";
+  "Inscrições, presenças, avaliações, pagamentos e certificados com QR Code num só sistema. Kanda para centros de formação, escolas de idiomas e de informática em Angola: 20.000 Kz por mês.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

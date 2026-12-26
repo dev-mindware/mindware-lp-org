@@ -108,7 +108,7 @@ export const SCHOOL_PLANS: Plan[] = [
 export const TRAINING_CENTER_PLAN = {
   code: "centro_formacao",
   name: "Centro de Formação",
-  monthly: 12000,
+  monthly: 20000,
   tagline: "Feito para cursos livres, idiomas e formação profissional.",
   audience: "Centros de formação, escolas de idiomas e de informática, cursos de curta duração.",
   limits: ["300 formandos", "10 utilizadores", "20 formadores", "20 turmas ou edições", "3 GB de armazenamento"],
