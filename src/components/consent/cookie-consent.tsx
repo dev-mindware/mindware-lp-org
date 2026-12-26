@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button";
 import { readConsent, setConsent, subscribeConsent } from "./consent-store";
 
 const GTM_ID = "GTM-5CJH9HWL";
+/** Etiqueta do Google Ads. O contentor do GTM não a inclui: se passar a incluir, retirar daqui. */
+const GOOGLE_ADS_ID = "AW-18500088127";
 
 /**
- * Banner de cookies. A análise e o marketing (GTM e Vercel Analytics) só são
+ * Banner de cookies. A análise e o marketing (GTM, Google Ads e Vercel Analytics) só são
  * carregados depois de o visitante aceitar.
  */
 export function CookieConsent() {
@@ -32,8 +34,13 @@ export function CookieConsent() {
             window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', '${GOOGLE_ADS_ID}');
           `}
         </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="afterInteractive"
+        />
         <Script
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
           strategy="afterInteractive"
