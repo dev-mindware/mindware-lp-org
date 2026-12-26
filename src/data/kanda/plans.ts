@@ -10,7 +10,7 @@ export type PlanCode = "cobranca" | "essencial" | "profissional" | "enterprise" 
 export type Plan = {
   code: PlanCode;
   name: string;
-  /** Preço mensal em Kz; `null` = sob consulta (preço ainda provisório no catálogo). */
+  /** Preço mensal em Kz; `null` = sob consulta. */
   monthly: number | null;
   tagline: string;
   /** Para quem é o plano (aparece no modal). */
@@ -128,15 +128,12 @@ export const TRAINING_CENTER_PLAN = {
   page: "/kanda/centros-de-formacao",
 } satisfies Plan;
 
-/**
- * Opções de entrada. O Cobrança fica sem preço (provisório no catálogo); o
- * Centro de Formação mostra o preço por decisão comercial.
- */
+/** Opções de entrada. */
 export const OTHER_PLANS: Plan[] = [
   {
     code: "cobranca",
     name: "Cobrança",
-    monthly: null,
+    monthly: 14900,
     tagline: "Comece pela cobrança a meio do ano lectivo.",
     audience: "Escolas com o ano a decorrer que querem resolver primeiro as propinas e migrar o resto depois.",
     limits: ["300 alunos", "5 utilizadores", "15 turmas"],

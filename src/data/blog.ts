@@ -166,7 +166,7 @@ export const mockPosts: Post[] = [
 <h2>Como o Kanda responde</h2>
 <p>O <a href="/kanda">Kanda</a> é o software de gestão escolar da Mindware. Funciona no navegador e reúne matrículas, notas e pautas trimestrais, propinas, secretaria, portal dos encarregados e importação a partir de Excel.</p>
 <p>Preços mensais dos planos:</p>
-<ul><li><strong>Centro de Formação:</strong> 12.000 Kz (até 300 formandos);</li><li><strong>Essencial:</strong> 20.000 Kz (até 300 alunos);</li><li><strong>Profissional:</strong> 49.900 Kz (até 1.500 alunos, com alerta de risco de abandono escolar);</li><li><strong>Enterprise:</strong> 99.900 Kz (alunos ilimitados e várias escolas).</li></ul>
+<ul><li><strong>Centro de Formação:</strong> 12.000 Kz (até 300 formandos);</li><li><strong>Cobrança:</strong> 14.900 Kz (até 300 alunos, só cobrança de propinas);</li><li><strong>Essencial:</strong> 20.000 Kz (até 300 alunos);</li><li><strong>Profissional:</strong> 49.900 Kz (até 1.500 alunos, com alerta de risco de abandono escolar);</li><li><strong>Enterprise:</strong> 99.900 Kz (alunos ilimitados e várias escolas).</li></ul>
 <p>No pagamento anual paga 10 meses e usa 12. Confirme os limites e o que cada plano inclui na <a href="/kanda#planos">página de planos</a>.</p>
 <p><strong><a href="/kanda#demonstracao">Peça uma demonstração</a></strong> e leve os seus três problemas.</p>`,
     coverImage: "/kanda/ecras/dashboard.png",

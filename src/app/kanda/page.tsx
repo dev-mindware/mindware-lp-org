@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProductHeader, Footer } from "@/components/layout";
 import { WHATSAPP_URL } from "@/constants/site";
 import { DEMO_HASH, LOGIN_URL, KANDA_NAV } from "@/data/kanda/site";
-import { SCHOOL_PLANS } from "@/data/kanda/plans";
+import { OTHER_PLANS, SCHOOL_PLANS } from "@/data/kanda/plans";
 import {
   Ecosystem,
   Everywhere,
@@ -56,6 +56,8 @@ export const metadata: Metadata = {
   },
 };
 
+const PRICES = [...SCHOOL_PLANS, ...OTHER_PLANS].flatMap((p) => (p.monthly === null ? [] : [p.monthly]));
+
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -70,9 +72,9 @@ const schema = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "AOA",
-    lowPrice: String(Math.min(...SCHOOL_PLANS.flatMap((p) => (p.monthly === null ? [] : [p.monthly])))),
-    highPrice: String(Math.max(...SCHOOL_PLANS.flatMap((p) => (p.monthly === null ? [] : [p.monthly])))),
-    offerCount: String(SCHOOL_PLANS.length),
+    lowPrice: String(Math.min(...PRICES)),
+    highPrice: String(Math.max(...PRICES)),
+    offerCount: String(PRICES.length),
   },
   featureList: [
     "Gestão de propinas, facturas e comprovativos",
