@@ -1,7 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,24 @@ import { readConsent, setConsent, subscribeConsent } from "./consent-store";
 const GTM_ID = "GTM-5CJH9HWL";
 /** Etiqueta do Google Ads. O contentor do GTM não a inclui: se passar a incluir, retirar daqui. */
 const GOOGLE_ADS_ID = "AW-18500088127";
+
+/**
+ * Conversão "Visualização de página" do Google Ads: uma por página aberta, incluindo a
+ * navegação interna sem recarregar. Tem de ficar depois do script que define o `gtag`.
+ */
+function PageViewConversion() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    window.gtag?.("event", "conversion", {
+      send_to: `${GOOGLE_ADS_ID}/EcYOCIPRzdMdEL_iw_VE`,
+      value: 1.0,
+      currency: "USD",
+    });
+  }, [pathname]);
+
+  return null;
+}
 
 /**
  * Banner de cookies. A análise e o marketing (GTM, Google Ads e Vercel Analytics) só são
@@ -37,6 +56,7 @@ export function CookieConsent() {
             gtag('config', '${GOOGLE_ADS_ID}');
           `}
         </Script>
+        <PageViewConversion />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
           strategy="afterInteractive"
